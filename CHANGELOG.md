@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.0
+- Expand the character model to the 19 abilities used by SIFRP/Chronicle.
+- Add multiple named specialties per ability while preserving legacy specialty bonus fields from 0.1.x.
+- Implement d6 ability tests with test dice, bonus dice, penalty dice, modifiers, target difficulty, and degrees of success.
+- Add derived character statistics for Health, Composure, Intrigue Defense, Combat Defense, passive Awareness/Will, armor, movement, and sprint.
+- Add spend, burn, and refresh tracking for Destiny Points.
+- Add separate Drawback and Wound Item types.
+- Expand weapon and armor data with combat-relevant properties.
+- Expand noble house identity, lineage, allies, enemies, and domain notes.
+- Improve responsive sheets, item editing, and pt-BR/en document type localization.
+- Preserve legacy specialty fields and existing Actor/Item document types.
+
 ## 0.1.1
 - Fix duplicated event listeners after repeated Actor and Item sheet renders.
 - Prevent rapid repeated clicks from creating duplicate rolls or embedded Items.
