@@ -5,9 +5,30 @@
     "NPC": "Non-player character",
     "House": "Noble House",
     "Abilities": "Abilities",
+    "Specialties": "Specialties",
     "Inventory": "Inventory",
     "Health": "Health",
     "Composure": "Composure",
-    "Destiny": "Destiny Points"
+    "Destiny": "Destiny Points",
+    "IntrigueDefense": "Intrigue Defense",
+    "CombatDefense": "Combat Defense",
+    "Injuries": "Injuries",
+    "Wounds": "Wounds"
+  },
+  "TYPES": {
+    "Actor": {
+      "character": "Character",
+      "npc": "Non-player character",
+      "house": "Noble House"
+    },
+    "Item": {
+      "weapon": "Weapon",
+      "armor": "Armor",
+      "equipment": "Equipment",
+      "quality": "Quality",
+      "drawback": "Drawback",
+      "injury": "Injury",
+      "wound": "Wound"
+    }
   }
 }
