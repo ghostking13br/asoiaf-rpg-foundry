@@ -1,0 +1,33 @@
+name: Validate Foundry System
+
+on:
+  push:
+    branches: ["main", "develop/**"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Validate JSON manifests and localization
+        run: |
+          node -e "for (const f of ['system.json','lang/pt-BR.json','lang/en.json']) JSON.parse(require('fs').readFileSync(f,'utf8'));"
+      - name: Check JavaScript syntax
+        run: |
+          for f in module/*.mjs module/data/*.mjs tests/*.mjs; do node --check "$f"; done
+      - name: Run rules unit tests
+        run: node --test tests/*.test.mjs
+      - name: Check required package files
+        run: |
+          test -f system.json
+          test -f templates/actor-sheet.hbs
+          test -f templates/item-sheet.hbs
+          test -f styles/system.css
