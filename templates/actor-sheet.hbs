@@ -144,16 +144,14 @@
         </div>
       </div>
       <div class="inventory-list">
-        {{#each items as |item|}}
-          {{#if (or (eq item.type "weapon") (eq item.type "armor") (eq item.type "equipment"))}}
+        {{#each inventoryItems as |item|}}
             <div class="inventory-row">
               <img src="{{item.img}}">
               <span>{{item.name}}</span>
               <small>{{item.type}} · x{{item.system.quantity}}</small>
-              <button type="button" data-open-item="{{item.id}}" title="Abrir item" disabled>Editar</button>
+              <button type="button" data-open-item="{{item.id}}" title="Abrir item">Editar</button>
               <button type="button" data-delete-item="{{item.id}}" title="Excluir item">×</button>
             </div>
-          {{/if}}
         {{else}}<p class="muted">Nenhum item cadastrado.</p>{{/each}}
       </div>
     </section>
