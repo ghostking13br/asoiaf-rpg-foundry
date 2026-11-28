@@ -27,6 +27,18 @@ export class AsoiafActorSheet extends HandlebarsActorSheet {
     context.isHouse = actor.type === "house";
     context.isCharacter = ["character","npc"].includes(actor.type);
     context.derived = actor.getDerivedStats?.() ?? {};
+    if (context.isCharacter) {
+      const resourceUpdate = {};
+      const healthMax = context.derived.healthMax;
+      const composureMax = context.derived.composureMax;
+      if (Number(actor.system.health?.value ?? 0) > healthMax) resourceUpdate["system.health.value"] = healthMax;
+      if (Number(actor.system.health?.max ?? 0) !== healthMax) resourceUpdate["system.health.max"] = healthMax;
+      if (Number(actor.system.composure?.value ?? 0) > composureMax) resourceUpdate["system.composure.value"] = composureMax;
+      if (Number(actor.system.composure?.max ?? 0) !== composureMax) resourceUpdate["system.composure.max"] = composureMax;
+      if (Object.keys(resourceUpdate).length) await actor.update(resourceUpdate);
+      context.system = actor.system;
+      context.derived = actor.getDerivedStats();
+    }
     context.abilities = Object.entries(CONFIG.ASOIAF.abilities).map(([key,label]) => ({
       key,label,
       value:actor.system.abilities?.[key] ?? 2,
