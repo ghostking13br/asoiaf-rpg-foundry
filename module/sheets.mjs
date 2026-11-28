@@ -36,6 +36,7 @@ export class AsoiafActorSheet extends HandlebarsActorSheet {
     context.abilityOptions = Object.entries(CONFIG.ASOIAF.abilities).map(([key,label])=>({key,label}));
     context.specialtyDetails = specialties.map((entry,index)=>({...entry,index}));
     context.items = actor.items.contents;
+    context.inventoryItems = actor.items.filter(item=>["weapon","armor","equipment"].includes(item.type));
     context.weapons = actor.items.filter(item=>item.type==="weapon");
     context.armorItems = actor.items.filter(item=>item.type==="armor");
     context.equipment = actor.items.filter(item=>item.type==="equipment");
@@ -51,12 +52,15 @@ export class AsoiafActorSheet extends HandlebarsActorSheet {
     const signal=replaceRenderListeners(this);
     this.element.addEventListener("click",async event=>{
       if(!isElement(event.target)) return;
-      const button=event.target.closest("[data-roll-ability],[data-delete-item],[data-create-item],[data-add-specialty],[data-delete-specialty],[data-destiny-action]");
+      const button=event.target.closest("[data-roll-ability],[data-delete-item],[data-create-item],[data-add-specialty],[data-delete-specialty],[data-destiny-action],[data-open-item]");
       if(!button || !this.element.contains(button) || button.disabled || button.dataset.busy==="true") return;
       event.preventDefault();
       button.dataset.busy="true"; button.disabled=true;
       try {
-        if(button.hasAttribute("data-roll-ability")) {
+        if(button.hasAttribute("data-open-item")) {
+          const item=this.actor.items.get(button.dataset.openItem);
+          if(item) item.sheet.render(true);
+        } else if(button.hasAttribute("data-roll-ability")) {
           const ability=button.dataset.rollAbility;
           const selected=this.element.querySelector(`[data-specialty-for="${ability}"]`)?.value || null;
           const difficulty=this.element.querySelector("[name='testDifficulty']")?.value;
