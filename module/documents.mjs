@@ -52,7 +52,8 @@ export class AsoiafActor extends Actor {
     const roll = await new Roll(formula).evaluate();
     const modifier = Number(options.modifier||0)+derived.injuryModifier+(ability==="agility" ? -derived.armorPenalty : 0);
     const result = Number(roll.total||0)+modifier;
-    const difficulty = options.difficulty===undefined || options.difficulty===null || options.difficulty==="" ? null : Number(options.difficulty);
+    const rawDifficulty = options.difficulty;
+    const difficulty = rawDifficulty===undefined || rawDifficulty===null || rawDifficulty==="" || Number(rawDifficulty)<=0 ? null : Number(rawDifficulty);
     const success = difficulty===null ? null : result>=difficulty;
     const degrees = success ? 1+Math.floor((result-difficulty)/5) : 0;
     const label = ABILITY_LABELS[ability];
