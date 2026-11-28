@@ -1,0 +1,33 @@
+name: Package Foundry System
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out release source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+
+      - name: Validate system manifest
+        run: |
+          test -f system.json
+          node -e "const m=require('./system.json'); if(m.id !== 'asoiaf-rpg-foundry') process.exit(1);"
+
+      - name: Build installable ZIP
+        run: |
+          zip -r asoiaf-rpg-foundry.zip . \
+            -x ".git/*" ".github/*"
+
+      - name: Attach ZIP to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.release.tag_name }}
+          files: asoiaf-rpg-foundry.zip
