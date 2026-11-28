@@ -5,9 +5,30 @@
     "NPC": "Personagem não jogador",
     "House": "Casa nobre",
     "Abilities": "Habilidades",
+    "Specialties": "Especialidades",
     "Inventory": "Inventário",
     "Health": "Saúde",
     "Composure": "Compostura",
-    "Destiny": "Pontos de Destino"
+    "Destiny": "Pontos de Destino",
+    "IntrigueDefense": "Defesa em intriga",
+    "CombatDefense": "Defesa em combate",
+    "Injuries": "Injúrias",
+    "Wounds": "Feridas graves"
+  },
+  "TYPES": {
+    "Actor": {
+      "character": "Personagem",
+      "npc": "Personagem não jogador",
+      "house": "Casa nobre"
+    },
+    "Item": {
+      "weapon": "Arma",
+      "armor": "Armadura",
+      "equipment": "Equipamento",
+      "quality": "Qualidade",
+      "drawback": "Defeito",
+      "injury": "Injúria",
+      "wound": "Ferida grave"
+    }
   }
 }

@@ -1,13 +1,13 @@
 <form class="asoiaf-sheet" autocomplete="off">
   <header class="asoiaf-header">
-    <img class="profile" src="{{actor.img}}" data-edit="img" title="Imagem" />
+    <img class="profile" src="{{actor.img}}" data-edit="img" title="Retrato ou brasão" />
     <div class="identity">
       <input class="actor-name" name="name" type="text" value="{{actor.name}}" placeholder="Nome" />
       {{#if isHouse}}
-        <p class="eyebrow">Casa nobre</p>
-        <input name="system.motto" type="text" value="{{system.motto}}" placeholder="Lema da casa" />
+        <p class="eyebrow">Casa nobre · Crônica e domínio</p>
+        <label>Lema<input name="system.motto" value="{{system.motto}}" /></label>
       {{else}}
-        <p class="eyebrow">{{#if (eq actor.type "npc")}}Personagem não jogador{{else}}Personagem{{/if}}</p>
+        <p class="eyebrow">{{#if (eq actor.type "npc")}}Personagem não jogador{{else}}Personagem jogador{{/if}}</p>
         <div class="identity-grid">
           <label>Casa<input name="system.house" value="{{system.house}}" /></label>
           <label>Título<input name="system.title" value="{{system.title}}" /></label>
@@ -20,15 +20,20 @@
 
   {{#if isHouse}}
     <section class="panel">
-      <h2>Identidade da Casa</h2>
+      <h2>Identidade e linhagem</h2>
       <div class="grid two">
-        <label>Assento<input name="system.seat" value="{{system.seat}}" /></label>
+        <label>Assento / Castelo<input name="system.seat" value="{{system.seat}}" /></label>
         <label>Região<input name="system.region" value="{{system.region}}" /></label>
         <label>Suserano<input name="system.liege" value="{{system.liege}}" /></label>
         <label>Brasão / Sigilo<input name="system.sigil" value="{{system.sigil}}" /></label>
+        <label>Natureza da Casa<input name="system.houseType" value="{{system.houseType}}" /></label>
+        <label>Fundação / Antiguidade<input name="system.founding" value="{{system.founding}}" /></label>
+        <label>Fundador<input name="system.founder" value="{{system.founder}}" /></label>
       </div>
-      <h2>Recursos da Casa</h2>
-      <div class="resource-grid">
+      <label>Palavras da Casa<textarea name="system.motto" rows="2">{{system.motto}}</textarea></label>
+      <h2>Domínio da Casa</h2>
+      <p class="muted">Registre os sete pilares do domínio. Os valores podem ser ajustados pelo Narrador conforme a criação da Casa e os acontecimentos da campanha.</p>
+      <div class="resource-grid house-resources">
         <label class="resource"><span>Defesa</span><input type="number" min="0" name="system.defense" value="{{system.defense}}" /></label>
         <label class="resource"><span>Influência</span><input type="number" min="0" name="system.influence" value="{{system.influence}}" /></label>
         <label class="resource"><span>Terras</span><input type="number" min="0" name="system.lands" value="{{system.lands}}" /></label>
@@ -37,40 +42,147 @@
         <label class="resource"><span>Poder</span><input type="number" min="0" name="system.power" value="{{system.power}}" /></label>
         <label class="resource"><span>Riqueza</span><input type="number" min="0" name="system.wealth" value="{{system.wealth}}" /></label>
       </div>
-      <label>História<textarea name="system.history" rows="5">{{system.history}}</textarea></label>
-      <label>Anotações<textarea name="system.notes" rows="4">{{system.notes}}</textarea></label>
+      <div class="grid two">
+        <label>Aliados<textarea name="system.allies" rows="3">{{system.allies}}</textarea></label>
+        <label>Rivais e inimigos<textarea name="system.enemies" rows="3">{{system.enemies}}</textarea></label>
+      </div>
+      <label>História da Casa<textarea name="system.history" rows="6">{{system.history}}</textarea></label>
+      <label>Anotações do domínio<textarea name="system.notes" rows="4">{{system.notes}}</textarea></label>
     </section>
   {{else}}
     <section class="resource-grid character-resources">
-      <label class="resource"><span>Saúde</span><div class="inline-inputs"><input type="number" min="0" name="system.health.value" value="{{system.health.value}}"><b>/</b><input type="number" min="1" name="system.health.max" value="{{system.health.max}}"></div></label>
-      <label class="resource"><span>Compostura</span><div class="inline-inputs"><input type="number" min="0" name="system.composure.value" value="{{system.composure.value}}"><b>/</b><input type="number" min="1" name="system.composure.max" value="{{system.composure.max}}"></div></label>
-      <label class="resource"><span>Defesa</span><input type="number" min="0" name="system.defense" value="{{system.defense}}"></label>
-      <label class="resource"><span>Pontos de Destino</span><input type="number" min="0" name="system.destiny" value="{{system.destiny}}"></label>
+      <label class="resource"><span>Saúde</span><div class="inline-inputs"><input type="number" min="0" name="system.health.value" value="{{system.health.value}}"><b>/ {{derived.healthMax}}</b></div></label>
+      <label class="resource"><span>Compostura</span><div class="inline-inputs"><input type="number" min="0" name="system.composure.value" value="{{system.composure.value}}"><b>/ {{derived.composureMax}}</b></div></label>
+      <label class="resource"><span>Defesa em combate</span><strong>{{derived.combatDefense}}</strong></label>
+      <label class="resource"><span>Defesa em intriga</span><strong>{{derived.intrigueDefense}}</strong></label>
+      <label class="resource"><span>Pontos de Destino</span><strong>{{system.destiny}}</strong></label>
       <label class="resource"><span>Experiência</span><input type="number" min="0" name="system.experience" value="{{system.experience}}"></label>
     </section>
+
     <section class="panel">
-      <div class="section-heading"><h2>Habilidades</h2><small>Clique no dado para rolar a habilidade</small></div>
+      <div class="section-heading"><h2>Destino</h2><small>Gastar recupera-se por objetivo de história; queimar é permanente.</small></div>
+      <div class="destiny-controls">
+        <span>Disponíveis: <strong>{{system.destiny}}</strong></span>
+        <span>Gastos: <strong>{{system.destinySpent}}</strong></span>
+        <span>Queimados: <strong>{{system.destinyBurned}}</strong></span>
+        <button type="button" data-destiny-action="spend">Gastar 1</button>
+        <button type="button" data-destiny-action="burn">Queimar 1</button>
+        <button type="button" data-destiny-action="refresh">Recuperar gastos</button>
+      </div>
+    </section>
+
+    <section class="panel derived-panel">
+      <h2>Características derivadas</h2>
+      <div class="derived-grid">
+        <div><span>Percepção passiva</span><strong>{{derived.passiveAwareness}}</strong></div>
+        <div><span>Vontade passiva</span><strong>{{derived.passiveWill}}</strong></div>
+        <div><span>Armadura</span><strong>{{derived.armorRating}}</strong></div>
+        <div><span>Penalidade de armadura</span><strong>−{{derived.armorPenalty}}</strong></div>
+        <div><span>Bônus defensivo</span><strong>+{{derived.defensiveBonus}}</strong></div>
+        <div><span>Movimento</span><strong>{{derived.move}} jardas</strong></div>
+        <div><span>Corrida</span><strong>{{derived.sprint}} jardas</strong></div>
+        <div><span>Ferimentos</span><strong>{{derived.injuries}}</strong></div>
+        <div><span>Feridas graves</span><strong>{{derived.wounds}}</strong></div>
+      </div>
+      <small class="muted">Cálculos automáticos com base nas habilidades e equipamentos marcados como equipados.</small>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><h2>Habilidades</h2><small>Graduação = dados de teste · Especialidade = dados de bônus</small></div>
+      <div class="test-controls">
+        <label>Dificuldade (0 = teste livre)<input type="number" name="testDifficulty" value="0" min="0"></label>
+        <label>Modificador situacional<input type="number" name="testModifier" value="0"></label>
+      </div>
       <div class="ability-list">
         {{#each abilities as |ability|}}
           <div class="ability-row">
-            <span>{{ability.label}}</span>
-            <input aria-label="Graduação de {{ability.label}}" type="number" min="0" max="10" name="system.abilities.{{ability.key}}" value="{{ability.value}}" />
-            <input aria-label="Especialidades de {{ability.label}}" class="specialty" type="number" min="0" max="5" name="system.specialties.{{ability.key}}" value="{{ability.specialty}}" title="Dados de bônus da especialidade" />
-            <button type="button" class="roll-button" data-roll-ability="{{ability.key}}" title="Rolar {{ability.label}}">🎲</button>
+            <span class="ability-label">{{ability.label}}</span>
+            <input aria-label="Graduação de {{ability.label}}" type="number" min="1" max="7" name="system.abilities.{{ability.key}}" value="{{ability.value}}" />
+            <select data-specialty-for="{{ability.key}}" aria-label="Especialidade para {{ability.label}}">
+              <option value="">Sem especialidade</option>
+              {{#each ability.specialties as |specialty|}}
+                <option value="{{specialty.id}}">{{specialty.name}} ({{specialty.rank}}B)</option>
+              {{/each}}
+            </select>
+            <button type="button" class="roll-button" data-roll-ability="{{ability.key}}" title="Testar {{ability.label}}">🎲</button>
+            <input class="legacy-bonus" aria-label="Bônus antigo de {{ability.label}}" type="number" min="0" max="7" name="system.specialties.{{ability.key}}" value="{{ability.legacyBonus}}" title="Bônus legado importado da versão 0.1.x" />
           </div>
         {{/each}}
       </div>
+      <p class="muted">O campo estreito à direita mantém bônus antigos da versão 0.1.x. Use o seletor para escolher uma especialidade cadastrada.</p>
     </section>
+
     <section class="panel">
-      <div class="section-heading"><h2>Inventário</h2><div class="item-actions"><button type="button" data-create-item="weapon">+ Arma</button><button type="button" data-create-item="armor">+ Armadura</button><button type="button" data-create-item="equipment">+ Item</button></div></div>
+      <div class="section-heading"><h2>Especialidades</h2><small>O nível não pode superar a graduação da habilidade.</small></div>
+      <div class="specialty-create">
+        <label>Habilidade<select name="newSpecialtyAbility">{{#each abilityOptions as |option|}}<option value="{{option.key}}">{{option.label}}</option>{{/each}}</select></label>
+        <label>Especialidade<input name="newSpecialtyName" placeholder="Ex.: Lâminas Longas, Notar, Corrida"></label>
+        <label>Graduação<input name="newSpecialtyRank" type="number" min="1" max="7" value="1"></label>
+        <button type="button" data-add-specialty>Adicionar especialidade</button>
+      </div>
+      <div class="specialty-list">
+        {{#each specialtyDetails as |specialty|}}
+          <div class="specialty-row">
+            <span>{{specialty.ability}}</span>
+            <input data-specialty-index="{{specialty.index}}" data-specialty-field="name" value="{{specialty.name}}" aria-label="Nome da especialidade">
+            <input data-specialty-index="{{specialty.index}}" data-specialty-field="rank" type="number" min="1" max="7" value="{{specialty.rank}}" aria-label="Graduação da especialidade">
+            <strong>B</strong>
+            <button type="button" data-delete-specialty="{{specialty.id}}" title="Excluir especialidade">×</button>
+          </div>
+        {{else}}
+          <p class="muted">Nenhuma especialidade cadastrada ainda.</p>
+        {{/each}}
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><h2>Inventário e equipamento</h2>
+        <div class="item-actions">
+          <button type="button" data-create-item="weapon">+ Arma</button>
+          <button type="button" data-create-item="armor">+ Armadura</button>
+          <button type="button" data-create-item="equipment">+ Item</button>
+        </div>
+      </div>
       <div class="inventory-list">
-        {{#each items as |item|}}
-          <div class="inventory-row" data-item-id="{{item.id}}"><img src="{{item.img}}"><span>{{item.name}}</span><small>{{item.type}}</small><button type="button" data-delete-item="{{item.id}}" title="Excluir item">×</button></div>
+        {{#each inventoryItems as |item|}}
+            <div class="inventory-row">
+              <img src="{{item.img}}">
+              <span>{{item.name}}</span>
+              <small>{{item.type}} · x{{item.system.quantity}}</small>
+              <button type="button" data-open-item="{{item.id}}" title="Abrir item">Editar</button>
+              <button type="button" data-delete-item="{{item.id}}" title="Excluir item">×</button>
+            </div>
         {{else}}<p class="muted">Nenhum item cadastrado.</p>{{/each}}
       </div>
     </section>
+
     <section class="panel">
-      <h2>Biografia e Anotações</h2>
+      <div class="section-heading"><h2>Qualidades e defeitos</h2>
+        <div class="item-actions"><button type="button" data-create-item="quality">+ Qualidade</button><button type="button" data-create-item="drawback">+ Defeito</button></div>
+      </div>
+      {{#each qualities as |item|}}
+        <div class="record-row"><span><strong>{{item.name}}</strong> — {{item.system.category}}</span><small>{{item.system.benefit}}</small><button type="button" data-delete-item="{{item.id}}">×</button></div>
+      {{else}}<p class="muted">Nenhuma qualidade cadastrada.</p>{{/each}}
+      {{#each drawbacks as |item|}}
+        <div class="record-row drawback"><span><strong>{{item.name}}</strong> — {{item.system.category}}</span><small>{{item.system.effect}}</small><button type="button" data-delete-item="{{item.id}}">×</button></div>
+      {{else}}<p class="muted">Nenhum defeito cadastrado.</p>{{/each}}
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><h2>Injúrias e feridas</h2>
+        <div class="item-actions"><button type="button" data-create-item="injury">+ Injúria</button><button type="button" data-create-item="wound">+ Ferida grave</button></div>
+      </div>
+      <p class="muted">Cada injúria aplica −1 ao resultado dos testes. Cada ferida grave aplica 1 dado de penalidade. O limite depende da Resistência.</p>
+      {{#each injuries as |item|}}
+        <div class="record-row"><span><strong>Injúria:</strong> {{item.name}}</span><small>{{item.system.severity}} · {{item.system.recovery}}</small><button type="button" data-delete-item="{{item.id}}">×</button></div>
+      {{else}}<p class="muted">Nenhuma injúria registrada.</p>{{/each}}
+      {{#each wounds as |item|}}
+        <div class="record-row wound"><span><strong>Ferida:</strong> {{item.name}}</span><small>{{item.system.location}} · {{item.system.recovery}}</small><button type="button" data-delete-item="{{item.id}}">×</button></div>
+      {{else}}<p class="muted">Nenhuma ferida grave registrada.</p>{{/each}}
+    </section>
+
+    <section class="panel">
+      <h2>Biografia e anotações</h2>
       <label>Descrição<textarea name="system.description" rows="3">{{system.description}}</textarea></label>
       <label>Biografia<textarea name="system.biography" rows="5">{{system.biography}}</textarea></label>
       <label>Anotações<textarea name="system.notes" rows="4">{{system.notes}}</textarea></label>

@@ -1,58 +1,56 @@
 # A Song of Ice and Fire RPG — Foundry VTT Community System
 
-Sistema comunitário independente para campanhas de intriga política, casas nobres e aventuras medievais inspiradas no universo de *A Song of Ice and Fire*. Desenvolvido para Foundry VTT **V14** (alvo inicial: Build 371).
+Sistema comunitário independente para campanhas de intriga política, casas nobres e aventuras medievais inspiradas em *A Song of Ice and Fire*. Desenvolvido para Foundry VTT **V14** (compatibilidade alvo: Build 371), com interface principal em português brasileiro.
 
-> **Aviso de propriedade intelectual:** este repositório contém código, fichas, textos de interface e elementos visuais originais. Não é afiliado, endossado ou publicado pela Green Ronin Publishing, George R. R. Martin ou detentores das marcas. Não inclui digitalizações, ilustrações, textos ou tabelas dos livros oficiais. Os nomes de cenário e referências são usados apenas para identificar a compatibilidade pretendida. Consulte os livros que você possui para as regras completas.
+> **Propriedade intelectual:** projeto não oficial, sem afiliação ou endosso da Green Ronin Publishing, de George R. R. Martin ou de outros detentores de direitos. O repositório contém código e textos de interface originais. Não distribui digitalizações, ilustrações, tabelas, descrições extensas, personagens prontos ou texto dos livros. O usuário deve possuir e consultar sua própria edição para regras completas e opções de personagem.
 
-## Estado do projeto
+## Versão 0.2.0 — base de personagem e regras essenciais
 
-**0.1.0 — protótipo/MVP.** A estrutura já oferece:
+A versão 0.2.0 amplia o protótipo inicial sem substituir os tipos de documentos existentes. Ela adiciona:
 
-- Tipos de Actor: personagem, NPC e casa nobre.
-- Tipos de Item: arma, armadura, equipamento, qualidade e ferimento.
-- Data Models nativos do Foundry (sem `template.json`).
-- Fichas em ApplicationV2/Handlebars.
-- Atributos de personagem, especialidades, saúde, compostura, defesa, destino e experiência.
-- Recursos de casa: defesa, influência, terras, lei, população, poder e riqueza.
-- Inventário básico e edição de itens.
-- Rolagem de pool d6: graduação da habilidade + dados de bônus, mantendo a quantidade de dados igual à graduação. Esta é uma implementação inicial simplificada; valide os detalhes com a edição do seu livro antes de usar como referência oficial.
-- Interface em português brasileiro.
+- As 19 habilidades da linha SIFRP/Chronicle, incluindo Lidar com Animais, Enganação e Cura.
+- Graduação de habilidade de 1 a 7.
+- Cadastro de múltiplas especialidades por habilidade, cada uma com graduação própria e limite pela habilidade associada.
+- Compatibilidade com os campos de bônus de especialidade usados em personagens criados na série 0.1.x.
+- Motor de testes d6: dados de teste, dados de bônus, dados de penalidade, modificadores, dificuldade, sucesso/falha e graus de sucesso.
+- Cálculos derivados: Saúde, Compostura, Defesa em Intriga, Defesa em Combate, Percepção/Vontade passivas, Armadura, penalidade de armadura, bônus defensivo, movimento e corrida.
+- Controle de Pontos de Destino: gastar, queimar permanentemente e recuperar pontos gastos por objetivo de história.
+- Itens separados para armas, armaduras, equipamento, qualidades, defeitos, injúrias e feridas graves.
+- Ficha de Casa ampliada com fundador, antiguidade, aliados, rivais, brasão, assento, região, suserano e os sete recursos de domínio.
+- Layout responsivo, localização de tipos de Actor/Item e edição direta de itens pela ficha.
 
-Ainda não é uma implementação completa de todas as regras. Combate detalhado, intriga, conflitos de casas, ferimentos críticos, benefícios, defeitos, criação guiada de personagem, compêndios e automações avançadas estão no roadmap.
+## Referência mecânica e limites desta versão
 
-## Requisitos
+O motor de testes foi implementado a partir dos princípios publicados no Quick-Start gratuito de *A Song of Ice and Fire Roleplaying*: a graduação define os dados de teste; especialidades fornecem dados de bônus; dados de bônus são descartados pelos menores resultados; dados de penalidade cancelam dados de teste; a dificuldade determina sucesso e a margem define graus de sucesso.
 
-- Foundry Virtual Tabletop V14.
-- Desenvolvido com alvo de compatibilidade V14.371.
-- Não requer módulos externos.
+Os cálculos derivados seguem as fórmulas resumidas no Quick-Start para Saúde, Compostura, Defesa em Intriga, Defesa em Combate, Armadura e movimento. Injúrias e feridas graves aplicam penalidades distintas aos testes. O sistema mantém uma implementação original de código e interface e não reproduz o texto editorial do livro.
 
-## Instalação manual para desenvolvimento
+**Ainda não é uma automação integral de todas as regras do livro.** Em 0.2.0:
+- Qualidades e defeitos são registros gerenciáveis; seus efeitos específicos ainda precisam ser aplicados manualmente pelo Narrador.
+- A ficha de Casa armazena os sete recursos e dados de domínio, mas ainda não automatiza o processo completo de criação, eventos, investimentos ou conflitos de domínio.
+- O sistema registra injúrias e feridas e aplica suas penalidades básicas, mas ainda não automatiza recuperação, morte por exceder limites, tratamento médico ou todas as exceções.
+- Combate tático completo, ataques automáticos, iniciativa por Agilidade, ações, dano por arma e resolução de intrigas estruturada estão planejados para versões posteriores.
+- As opções exatas podem variar entre a edição original, Pocket Edition, Game of Thrones Edition e a edição brasileira. Confira a edição que sua mesa utiliza antes de tratar qualquer automação como regra final.
 
-1. Faça backup dos dados do Foundry.
-2. Copie a pasta `asoiaf-rpg-foundry` para `Data/systems/`.
-3. Confirme que `Data/systems/asoiaf-rpg-foundry/system.json` existe.
-4. Reinicie o Foundry e crie um mundo selecionando **A Song of Ice and Fire RPG (Community System)**.
+## Compatibilidade e preservação de dados
 
-## Instalação pelo manifesto (GitHub)
+- Foundry Virtual Tabletop V14; alvo de validação: Build 371.
+- Mantém os tipos de Actor `character`, `npc`, `house` e os tipos de Item anteriores.
+- Os campos antigos `specialties` são preservados como bônus legados; novas especialidades usam `specialtyDetails`.
+- Os novos campos possuem valores iniciais no Data Model. Ainda assim, faça backup do mundo antes de atualizar.
+- Não apague a pasta do mundo nem os dados dos Actors durante uma atualização.
 
-Para habilitar instalação/atualização pelo Foundry:
+## Instalação pelo manifesto
 
-1. Crie um repositório público no GitHub chamado `asoiaf-rpg-foundry`.
-2. Envie todo o conteúdo deste repositório para a branch `main`.
-3. No arquivo `system.json`, substitua todas as ocorrências de `SEU-USUARIO` pelo seu nome de usuário ou organização do GitHub.
-4. Crie uma Release com uma tag no formato `v0.1.0`.
-5. O workflow `.github/workflows/release.yml` cria e anexa `asoiaf-rpg-foundry.zip` à Release.
-6. No Foundry: **Game Systems → Install System → Manifest URL**, cole:
+No Foundry: **Game Systems → Install System → Manifest URL**:
 
-   `https://raw.githubusercontent.com/SEU-USUARIO/asoiaf-rpg-foundry/main/system.json`
+`https://raw.githubusercontent.com/ghostking13br/asoiaf-rpg-foundry/main/system.json`
 
-O endereço só funcionará depois que o repositório público existir e os placeholders forem substituídos.
+Para versões publicadas, o manifesto aponta para o ZIP anexado à Release mais recente.
 
-## Desenvolvimento local
+## Desenvolvimento
 
-O caminho recomendado é desenvolver diretamente em `Data/systems/asoiaf-rpg-foundry` e usar Git para versionar. Após editar arquivos, recarregue o mundo ou reinicie o Foundry para aplicar alterações nos módulos.
-
-## Estrutura
+A estrutura usa Data Models do Foundry, documentos Actor/Item próprios e fichas ApplicationV2/Handlebars.
 
 ```text
 asoiaf-rpg-foundry/
@@ -69,21 +67,15 @@ asoiaf-rpg-foundry/
 ├── lang/
 │   ├── pt-BR.json
 │   └── en.json
-└── .github/workflows/release.yml
+└── .github/workflows/
 ```
 
-## Roadmap
+## Referências públicas
 
-- [ ] Teste funcional completo no Foundry V14.371.
-- [ ] Fluxo de criação de personagem e casa.
-- [ ] Regras completas de testes, especialidades e dificuldades.
-- [ ] Combate, iniciativa, defesa, dano, armaduras e ferimentos.
-- [ ] Intriga social e conflitos entre casas.
-- [ ] Benefícios, defeitos, qualidades e pontos de destino.
-- [ ] Migração e validação de dados entre versões.
-- [ ] Compêndios de conteúdo original/licenciado.
-- [ ] Testes automatizados e CI.
+- Green Ronin — página oficial do jogo e do Quick-Start gratuito: https://greenronin.com/sifrp/
+- Foundry VTT V14 API: https://foundryvtt.com/api/v14/
+- Foundry — System Data Models: https://foundryvtt.com/article/system-data-models/
 
 ## Licença
 
-O código original deste repositório é distribuído sob a licença MIT. Isso não concede direitos sobre marcas, cenários, personagens, textos, ilustrações ou regras editoriais pertencentes a terceiros. Consulte `LICENSE`.
+O código original deste repositório é distribuído sob MIT. A licença não concede direitos sobre marcas, cenário, personagens, texto, ilustrações ou outros materiais de terceiros. Consulte `LICENSE`.

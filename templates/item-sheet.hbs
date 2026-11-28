@@ -1,33 +1,78 @@
 <form class="asoiaf-sheet item-sheet" autocomplete="off">
   <header class="asoiaf-header compact">
-    <img class="profile" src="{{item.img}}" data-edit="img" title="Imagem" />
-    <div class="identity"><input class="actor-name" name="name" value="{{item.name}}" placeholder="Nome do item"><p class="eyebrow">{{item.type}}</p></div>
+    <img class="profile" src="{{item.img}}" data-edit="img" title="Imagem do item" />
+    <div class="identity">
+      <input class="actor-name" name="name" value="{{item.name}}" placeholder="Nome do item">
+      <p class="eyebrow">{{item.type}}</p>
+    </div>
   </header>
   <section class="panel">
-    <label>Descrição<textarea name="system.description" rows="5">{{system.description}}</textarea></label>
+    <label>Descrição<textarea name="system.description" rows="4">{{system.description}}</textarea></label>
     <div class="grid two">
       <label>Quantidade<input type="number" min="0" name="system.quantity" value="{{system.quantity}}"></label>
       <label>Peso<input type="number" min="0" step="0.1" name="system.weight" value="{{system.weight}}"></label>
       <label>Preço<input type="number" min="0" step="0.1" name="system.price" value="{{system.price}}"></label>
-      {{#if (eq item.type "weapon")}}
-        <label>Dano (fórmula)<input name="system.damage" value="{{system.damage}}"></label>
-        <label>Alcance<input name="system.range" value="{{system.range}}"></label>
-        <label>Grupo<input name="system.weaponGroup" value="{{system.weaponGroup}}"></label>
-        <label>Qualidades<input name="system.qualities" value="{{system.qualities}}"></label>
-      {{/if}}
-      {{#if (eq item.type "armor")}}
-        <label>Proteção<input type="number" min="0" name="system.armorRating" value="{{system.armorRating}}"></label>
-        <label>Penalidade<input type="number" min="0" name="system.penalty" value="{{system.penalty}}"></label>
-      {{/if}}
-      {{#if (eq item.type "quality")}}
-        <label>Categoria<input name="system.category" value="{{system.category}}"></label>
-        <label>Benefício<textarea name="system.benefit">{{system.benefit}}</textarea></label>
-      {{/if}}
-      {{#if (eq item.type "injury")}}
-        <label>Gravidade<input name="system.severity" value="{{system.severity}}"></label>
-        <label>Recuperação<input name="system.recovery" value="{{system.recovery}}"></label>
-      {{/if}}
     </div>
-    <label class="checkbox-line"><input type="checkbox" name="system.equipped" {{checked system.equipped}}> Equipado</label>
+
+    {{#if (eq item.type "weapon")}}
+      <h2>Características da arma</h2>
+      <div class="grid two">
+        <label>Atributo usado no dano<input name="system.damageAbility" value="{{system.damageAbility}}" placeholder="athletics"></label>
+        <label>Modificador de dano<input type="number" name="system.damageModifier" value="{{system.damageModifier}}"></label>
+        <label>Especialidade de combate<input name="system.specialty" value="{{system.specialty}}" placeholder="Lâminas Longas"></label>
+        <label>Grupo da arma<input name="system.weaponGroup" value="{{system.weaponGroup}}"></label>
+        <label>Dados de treino exigidos<input type="number" min="0" max="7" name="system.trainingBonusDice" value="{{system.trainingBonusDice}}"></label>
+        <label>Bônus defensivo<input type="number" min="0" name="system.defensiveBonus" value="{{system.defensiveBonus}}"></label>
+        <label>Alcance<input name="system.range" value="{{system.range}}"></label>
+        <label>Categoria de alcance<input name="system.rangeCategory" value="{{system.rangeCategory}}"></label>
+        <label>Volume (Bulk)<input type="number" min="0" name="system.bulk" value="{{system.bulk}}"></label>
+      </div>
+      <label>Qualidades e propriedades<textarea name="system.qualities" rows="3">{{system.qualities}}</textarea></label>
+    {{/if}}
+
+    {{#if (eq item.type "armor")}}
+      <h2>Proteção e mobilidade</h2>
+      <div class="grid two">
+        <label>Classificação de Armadura<input type="number" min="0" name="system.armorRating" value="{{system.armorRating}}"></label>
+        <label>Penalidade de armadura<input type="number" min="0" name="system.penalty" value="{{system.penalty}}"></label>
+        <label>Volume (Bulk)<input type="number" min="0" name="system.bulk" value="{{system.bulk}}"></label>
+        <label>Bônus defensivo (escudo)<input type="number" min="0" name="system.defensiveBonus" value="{{system.defensiveBonus}}"></label>
+      </div>
+    {{/if}}
+
+    {{#if (eq item.type "quality")}}
+      <h2>Qualidade</h2>
+      <div class="grid two">
+        <label>Categoria<input name="system.category" value="{{system.category}}"></label>
+        <label>Custo em Destino<input type="number" min="0" name="system.destinyCost" value="{{system.destinyCost}}"></label>
+      </div>
+      <label>Efeito / benefício<textarea name="system.benefit" rows="4">{{system.benefit}}</textarea></label>
+    {{/if}}
+
+    {{#if (eq item.type "drawback")}}
+      <h2>Defeito</h2>
+      <label>Categoria<input name="system.category" value="{{system.category}}"></label>
+      <label>Efeito / consequência<textarea name="system.effect" rows="4">{{system.effect}}</textarea></label>
+    {{/if}}
+
+    {{#if (eq item.type "injury")}}
+      <h2>Injúria</h2>
+      <div class="grid two">
+        <label>Gravidade<input name="system.severity" value="{{system.severity}}"></label>
+        <label>Dificuldade de recuperação<input type="number" min="0" name="system.recoveryDifficulty" value="{{system.recoveryDifficulty}}"></label>
+      </div>
+      <label>Recuperação / tratamento<textarea name="system.recovery" rows="3">{{system.recovery}}</textarea></label>
+    {{/if}}
+
+    {{#if (eq item.type "wound")}}
+      <h2>Ferida grave</h2>
+      <div class="grid two">
+        <label>Localização<input name="system.location" value="{{system.location}}"></label>
+        <label>Dificuldade de recuperação<input type="number" min="0" name="system.recoveryDifficulty" value="{{system.recoveryDifficulty}}"></label>
+      </div>
+      <label>Recuperação / tratamento<textarea name="system.recovery" rows="3">{{system.recovery}}</textarea></label>
+    {{/if}}
+
+    <label class="checkbox-line"><input type="checkbox" name="system.equipped" {{checked system.equipped}}> Equipado / em uso</label>
   </section>
 </form>
