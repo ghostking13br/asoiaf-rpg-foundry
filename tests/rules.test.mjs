@@ -1,0 +1,44 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { buildTestPool, resolveTestResult, calculateDerivedStats, ABILITY_KEYS } from "../module/rules.mjs";
+
+test("SIFRP ability list contains 19 abilities",()=>assert.equal(ABILITY_KEYS.length,19));
+test("bonus dice are rolled and lowest dice are dropped",()=>{
+  assert.deepEqual(buildTestPool({rank:3,bonusDice:2}),{testDice:3,bonusDice:2,penaltyDice:0,keptDice:3,pool:5,formula:"5d6kh3"});
+});
+test("penalty dice cancel test dice after bonus dice are removed",()=>{
+  assert.equal(buildTestPool({rank:4,bonusDice:2,penaltyDice:1}).formula,"6d6kh3");
+});
+test("bonus dice cannot exceed test dice",()=>{
+  assert.equal(buildTestPool({rank:2,bonusDice:6}).formula,"4d6kh2");
+});
+test("all canceled test dice produce no retained dice",()=>{
+  assert.equal(buildTestPool({rank:2,bonusDice:2,penaltyDice:2}).formula,"0");
+});
+test("difficulty 0 is treated as an unopposed roll",()=>{
+  assert.deepEqual(resolveTestResult({diceTotal:12,difficulty:0}),{result:12,modifier:0,difficulty:null,success:null,degrees:0});
+});
+test("degrees of success increase for every five points above difficulty",()=>{
+  assert.equal(resolveTestResult({diceTotal:17,difficulty:7}).degrees,3);
+});
+test("injuries reduce results and wounds add penalty dice separately",()=>{
+  const result=resolveTestResult({diceTotal:15,injuryCount:2,armorPenalty:3,agilityTest:true});
+  assert.equal(result.result,10);
+});
+test("derived combat and intrigue values use character abilities",()=>{
+  const stats=calculateDerivedStats({abilities:{agility:3,athletics:4,awareness:3,cunning:4,status:5,will:4,endurance:4}});
+  assert.equal(stats.combatDefense,10);
+  assert.equal(stats.intrigueDefense,12);
+  assert.equal(stats.healthMax,12);
+  assert.equal(stats.composureMax,12);
+});
+test("equipped armor and shield modify combat statistics",()=>{
+  const stats=calculateDerivedStats({
+    abilities:{agility:3,athletics:4,awareness:3,cunning:2,status:2,will:2,endurance:3},
+    armorItems:[{system:{equipped:true,armorRating:5,penalty:2,bulk:2,defensiveBonus:0}}],
+    weapons:[{system:{equipped:true,defensiveBonus:2}}]
+  });
+  assert.equal(stats.combatDefense,10);
+  assert.equal(stats.armorRating,5);
+  assert.equal(stats.move,3);
+});
