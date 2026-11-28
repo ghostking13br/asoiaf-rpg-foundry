@@ -1,0 +1,45 @@
+.asoiaf-rpg {
+  --asoiaf-ink: #27231f;
+  --asoiaf-muted: #756b5f;
+  --asoiaf-accent: #8d2929;
+  --asoiaf-gold: #b28b4d;
+  color: var(--asoiaf-ink);
+}
+.asoiaf-rpg .window-content { padding: 0; background: #e9e0cf; }
+.asoiaf-sheet { padding: 14px; background: linear-gradient(135deg, #f4eddf, #e6dac5); font-family: Georgia, serif; }
+.asoiaf-sheet input, .asoiaf-sheet textarea { min-width: 0; border: 1px solid #b8aa94; border-radius: 3px; background: rgba(255,255,255,.72); color: #28231e; padding: 5px 7px; }
+.asoiaf-sheet input:focus, .asoiaf-sheet textarea:focus { box-shadow: 0 0 0 2px rgba(141,41,41,.2); border-color: var(--asoiaf-accent); }
+.asoiaf-header { display: flex; gap: 15px; align-items: center; padding: 12px; border: 1px solid #b49a70; border-bottom: 4px solid var(--asoiaf-accent); background: rgba(255,255,255,.42); margin-bottom: 12px; }
+.asoiaf-header .profile { width: 112px; height: 112px; object-fit: cover; border: 2px solid #9d825a; border-radius: 3px; cursor: pointer; }
+.asoiaf-header.compact .profile { width: 76px; height: 76px; }
+.asoiaf-header .identity { flex: 1; min-width: 0; display: grid; gap: 7px; }
+.asoiaf-header .actor-name { font-size: 1.65rem; font-weight: 700; height: auto; }
+.asoiaf-header .eyebrow { margin: 0; color: var(--asoiaf-accent); text-transform: uppercase; letter-spacing: .12em; font: 700 .72rem Arial, sans-serif; }
+.identity-grid, .grid.two { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+.asoiaf-sheet label { display: grid; gap: 4px; color: #5b5146; font: 600 .78rem Arial, sans-serif; }
+.panel { padding: 12px; margin: 10px 0; border: 1px solid #c7b89f; background: rgba(255,255,255,.36); }
+.panel h2 { margin: 0 0 10px; padding-bottom: 5px; border-bottom: 1px solid #c6b28f; color: #6f2525; font-size: 1.05rem; }
+.resource-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px,1fr)); gap: 8px; margin-bottom: 12px; }
+.resource { padding: 8px; border: 1px solid #c7b89f; background: rgba(255,255,255,.45); text-align: center; }
+.resource span { font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; }
+.resource input { width: 100%; text-align: center; font-size: 1.1rem; font-weight: 700; }
+.inline-inputs { display: flex; align-items: center; gap: 4px; }
+.inline-inputs input { width: 50%; }
+.section-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.section-heading h2 { flex: 1; }
+.section-heading small, .muted { color: var(--asoiaf-muted); }
+.ability-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px 12px; }
+.ability-row { display: grid; grid-template-columns: minmax(85px,1fr) 45px minmax(75px,1fr) 32px; align-items: center; gap: 5px; font: 600 .78rem Arial,sans-serif; }
+.ability-row input { width: 100%; text-align: center; }
+.ability-row .specialty { font-size: .72rem; }
+.ability-row button, .item-actions button, .inventory-row button { border: 1px solid #a88a5c; border-radius: 3px; background: #6d2828; color: #fff; cursor: pointer; }
+.ability-row button { min-height: 29px; }
+.item-actions { display: flex; gap: 5px; }
+.item-actions button { padding: 5px 8px; font-size: .75rem; }
+.inventory-row { display: grid; grid-template-columns: 28px 1fr auto 28px; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px solid #d4c7b2; }
+.inventory-row img { width: 26px; height: 26px; object-fit: contain; }
+.inventory-row small { color: var(--asoiaf-muted); text-transform: uppercase; }
+.inventory-row button { background: transparent; color: #762727; font-size: 1.1rem; }
+.checkbox-line { display: flex !important; align-items: center; margin-top: 10px; }
+.checkbox-line input { width: auto; }
+@media (max-width: 650px) { .ability-list { grid-template-columns: 1fr; } .asoiaf-header .profile { width: 82px; height: 82px; } }

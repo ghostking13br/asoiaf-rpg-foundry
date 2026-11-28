@@ -1,0 +1,13 @@
+{
+  "ASOIAF": {
+    "SystemName": "A Song of Ice and Fire RPG (Community)",
+    "Character": "Character",
+    "NPC": "Non-player character",
+    "House": "Noble House",
+    "Abilities": "Abilities",
+    "Inventory": "Inventory",
+    "Health": "Health",
+    "Composure": "Composure",
+    "Destiny": "Destiny Points"
+  }
+}

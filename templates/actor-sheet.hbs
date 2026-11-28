@@ -1,0 +1,79 @@
+<form class="asoiaf-sheet" autocomplete="off">
+  <header class="asoiaf-header">
+    <img class="profile" src="{{actor.img}}" data-edit="img" title="Imagem" />
+    <div class="identity">
+      <input class="actor-name" name="name" type="text" value="{{actor.name}}" placeholder="Nome" />
+      {{#if isHouse}}
+        <p class="eyebrow">Casa nobre</p>
+        <input name="system.motto" type="text" value="{{system.motto}}" placeholder="Lema da casa" />
+      {{else}}
+        <p class="eyebrow">{{#if (eq actor.type "npc")}}Personagem não jogador{{else}}Personagem{{/if}}</p>
+        <div class="identity-grid">
+          <label>Casa<input name="system.house" value="{{system.house}}" /></label>
+          <label>Título<input name="system.title" value="{{system.title}}" /></label>
+          <label>Conceito<input name="system.concept" value="{{system.concept}}" /></label>
+          <label>Idade<input name="system.age" type="number" min="0" value="{{system.age}}" /></label>
+        </div>
+      {{/if}}
+    </div>
+  </header>
+
+  {{#if isHouse}}
+    <section class="panel">
+      <h2>Identidade da Casa</h2>
+      <div class="grid two">
+        <label>Assento<input name="system.seat" value="{{system.seat}}" /></label>
+        <label>Região<input name="system.region" value="{{system.region}}" /></label>
+        <label>Suserano<input name="system.liege" value="{{system.liege}}" /></label>
+        <label>Brasão / Sigilo<input name="system.sigil" value="{{system.sigil}}" /></label>
+      </div>
+      <h2>Recursos da Casa</h2>
+      <div class="resource-grid">
+        <label class="resource"><span>Defesa</span><input type="number" min="0" name="system.defense" value="{{system.defense}}" /></label>
+        <label class="resource"><span>Influência</span><input type="number" min="0" name="system.influence" value="{{system.influence}}" /></label>
+        <label class="resource"><span>Terras</span><input type="number" min="0" name="system.lands" value="{{system.lands}}" /></label>
+        <label class="resource"><span>Lei</span><input type="number" min="0" name="system.law" value="{{system.law}}" /></label>
+        <label class="resource"><span>População</span><input type="number" min="0" name="system.population" value="{{system.population}}" /></label>
+        <label class="resource"><span>Poder</span><input type="number" min="0" name="system.power" value="{{system.power}}" /></label>
+        <label class="resource"><span>Riqueza</span><input type="number" min="0" name="system.wealth" value="{{system.wealth}}" /></label>
+      </div>
+      <label>História<textarea name="system.history" rows="5">{{system.history}}</textarea></label>
+      <label>Anotações<textarea name="system.notes" rows="4">{{system.notes}}</textarea></label>
+    </section>
+  {{else}}
+    <section class="resource-grid character-resources">
+      <label class="resource"><span>Saúde</span><div class="inline-inputs"><input type="number" min="0" name="system.health.value" value="{{system.health.value}}"><b>/</b><input type="number" min="1" name="system.health.max" value="{{system.health.max}}"></div></label>
+      <label class="resource"><span>Compostura</span><div class="inline-inputs"><input type="number" min="0" name="system.composure.value" value="{{system.composure.value}}"><b>/</b><input type="number" min="1" name="system.composure.max" value="{{system.composure.max}}"></div></label>
+      <label class="resource"><span>Defesa</span><input type="number" min="0" name="system.defense" value="{{system.defense}}"></label>
+      <label class="resource"><span>Pontos de Destino</span><input type="number" min="0" name="system.destiny" value="{{system.destiny}}"></label>
+      <label class="resource"><span>Experiência</span><input type="number" min="0" name="system.experience" value="{{system.experience}}"></label>
+    </section>
+    <section class="panel">
+      <div class="section-heading"><h2>Habilidades</h2><small>Clique no dado para rolar a habilidade</small></div>
+      <div class="ability-list">
+        {{#each abilities as |ability|}}
+          <div class="ability-row">
+            <span>{{ability.label}}</span>
+            <input aria-label="Graduação de {{ability.label}}" type="number" min="0" max="10" name="system.abilities.{{ability.key}}" value="{{ability.value}}" />
+            <input aria-label="Especialidades de {{ability.label}}" class="specialty" type="number" min="0" max="5" name="system.specialties.{{ability.key}}" value="{{ability.specialty}}" title="Dados de bônus da especialidade" />
+            <button type="button" class="roll-button" data-roll-ability="{{ability.key}}" title="Rolar {{ability.label}}">🎲</button>
+          </div>
+        {{/each}}
+      </div>
+    </section>
+    <section class="panel">
+      <div class="section-heading"><h2>Inventário</h2><div class="item-actions"><button type="button" data-create-item="weapon">+ Arma</button><button type="button" data-create-item="armor">+ Armadura</button><button type="button" data-create-item="equipment">+ Item</button></div></div>
+      <div class="inventory-list">
+        {{#each items as |item|}}
+          <div class="inventory-row" data-item-id="{{item.id}}"><img src="{{item.img}}"><span>{{item.name}}</span><small>{{item.type}}</small><button type="button" data-delete-item="{{item.id}}" title="Excluir item">×</button></div>
+        {{else}}<p class="muted">Nenhum item cadastrado.</p>{{/each}}
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Biografia e Anotações</h2>
+      <label>Descrição<textarea name="system.description" rows="3">{{system.description}}</textarea></label>
+      <label>Biografia<textarea name="system.biography" rows="5">{{system.biography}}</textarea></label>
+      <label>Anotações<textarea name="system.notes" rows="4">{{system.notes}}</textarea></label>
+    </section>
+  {{/if}}
+</form>

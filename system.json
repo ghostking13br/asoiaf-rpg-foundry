@@ -1,0 +1,20 @@
+{
+  "id": "asoiaf-rpg-foundry",
+  "title": "A Song of Ice and Fire RPG (Community System)",
+  "description": "Sistema comunitário independente para campanhas de intriga, casas nobres e aventuras em Westeros. Implementação original para Foundry VTT; não inclui texto, ilustrações ou conteúdo oficial dos livros.",
+  "version": "0.1.0",
+  "compatibility": { "minimum": "14", "verified": "14.371" },
+  "authors": [{ "name": "Community Project", "url": "https://github.com/SEU-USUARIO/asoiaf-rpg-foundry" }],
+  "esmodules": ["module/asoiaf.mjs"],
+  "styles": ["styles/system.css"],
+  "languages": [{ "lang": "pt-BR", "name": "Português (Brasil)", "path": "lang/pt-BR.json" }, { "lang": "en", "name": "English", "path": "lang/en.json" }],
+  "documentTypes": {
+    "Actor": { "character": {}, "npc": {}, "house": {} },
+    "Item": { "weapon": {}, "armor": {}, "equipment": {}, "quality": {}, "injury": {} }
+  },
+  "initiative": "1d6",
+  "grid": { "distance": 1, "units": "m" },
+  "url": "https://github.com/SEU-USUARIO/asoiaf-rpg-foundry",
+  "manifest": "https://raw.githubusercontent.com/SEU-USUARIO/asoiaf-rpg-foundry/main/system.json",
+  "download": "https://github.com/SEU-USUARIO/asoiaf-rpg-foundry/releases/latest/download/asoiaf-rpg-foundry.zip"
+}

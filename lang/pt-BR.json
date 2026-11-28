@@ -1,0 +1,13 @@
+{
+  "ASOIAF": {
+    "SystemName": "A Song of Ice and Fire RPG (Comunitário)",
+    "Character": "Personagem",
+    "NPC": "Personagem não jogador",
+    "House": "Casa nobre",
+    "Abilities": "Habilidades",
+    "Inventory": "Inventário",
+    "Health": "Saúde",
+    "Composure": "Compostura",
+    "Destiny": "Pontos de Destino"
+  }
+}
