@@ -74,18 +74,23 @@
       <label class="resource"><span>Compostura atual / máximo</span><div class="inline-inputs"><input type="number" min="0" name="system.composure.value" value="{{system.composure.value}}" title="Compostura atual"><b>/</b><input type="number" min="1" name="system.composure.max" value="{{system.composure.max}}" title="Compostura máxima configurável"></div><small class="muted">Referência por Vontade: {{composureDerivedMax}}</small></label>
       <label class="resource"><span>Defesa em combate</span><strong>{{derived.combatDefense}}</strong><small>Base {{derived.combatDefenseBase}} · Ajuste manual</small><input type="number" name="system.combatDefenseModifier" value="{{system.combatDefenseModifier}}" step="1"></label>
       <label class="resource"><span>Defesa em intriga</span><strong>{{derived.intrigueDefense}}</strong><small>Base {{derived.intrigueDefenseBase}} · Ajuste manual</small><input type="number" name="system.intrigueDefenseModifier" value="{{system.intrigueDefenseModifier}}" step="1"></label>
-      <label class="resource"><span>Pontos de Destino</span><strong>{{system.destiny}}</strong></label>
-      <label class="resource"><span>Experiência</span><input type="number" min="0" name="system.experience" value="{{system.experience}}"></label>
+      <label class="resource"><span>Pontos de Destino disponíveis</span><input type="number" min="0" name="system.destiny" value="{{system.destiny}}"></label>
+      <label class="resource"><span>XP total</span><input type="number" min="0" name="system.experience" value="{{system.experience}}"></label>
+      <label class="resource"><span>XP gasto</span><input type="number" min="0" name="system.experienceSpent" value="{{system.experienceSpent}}"></label>
+      <label class="resource"><span>XP disponível</span><strong>{{experienceBalance.available}}</strong></label>
     </section>
 
     <section class="panel">
-      <div class="section-heading"><h2>Destino</h2><small>Gastar recupera-se por objetivo de história; queimar é permanente.</small></div>
+      <div class="section-heading"><h2>Destino</h2><small>Gastar pode ser recuperado por objetivo de história; queimar é permanente; investir vincula o ponto a uma Qualidade até ser liberado pelo Narrador.</small></div>
       <div class="destiny-controls">
         <span>Disponíveis: <strong>{{system.destiny}}</strong></span>
         <span>Gastos: <strong>{{system.destinySpent}}</strong></span>
         <span>Queimados: <strong>{{system.destinyBurned}}</strong></span>
+        <span>Investidos: <strong>{{system.destinyInvested}}</strong></span>
         <button type="button" data-destiny-action="spend">Gastar 1</button>
         <button type="button" data-destiny-action="burn">Queimar 1</button>
+        <button type="button" data-destiny-action="invest">Investir 1</button>
+        <button type="button" data-destiny-action="releaseInvested">Liberar investido</button>
         <button type="button" data-destiny-action="refresh">Recuperar gastos</button>
       </div>
     </section>
@@ -113,7 +118,7 @@
         <p>O primeiro número é o valor atual; o segundo é o máximo. Você pode ajustar ambos. Aumentar o máximo não recupera automaticamente pontos perdidos; reduzir o máximo limita o valor atual se ele ficar acima do novo limite.</p>
         <h3>Habilidades e especialidades</h3>
         <p>A graduação da habilidade determina os dados de teste. Uma especialidade selecionada acrescenta dados de bônus; os menores dados da pilha são descartados para manter a quantidade definida pela habilidade. A coluna final guarda bônus antigos importados de fichas 0.1.x.</p>
-        <h3>Defesas e características derivadas</h3>
+        <h3>Modificador, penalidade e graduação</h3><p>Modificador é um ajuste numérico direto ao resultado ou à Defesa. Penalidade reduz dados ou o resultado conforme sua origem. Graduação é o valor da habilidade ou especialidade e determina a reserva básica de dados.</p><h3>Defesas e características derivadas</h3>
         <p>Defesas, armadura, penalidades e movimento são apresentados como valores calculados a partir dos atributos e itens equipados. Consulte as regras da edição utilizada pela mesa para exceções e ajustes do Narrador.</p>
         <h3>Inventário</h3>
         <p>Marque um item como equipado na ficha do próprio item para que suas propriedades participem dos cálculos que já estão automatizados. Nem todos os efeitos especiais de armas, armaduras, qualidades e defeitos estão automatizados nesta versão.</p>
@@ -123,19 +128,24 @@
 
     <section class="panel intrigue-panel">
       <div class="section-heading"><h2>Intriga</h2><small>Selecione um token como alvo no canvas</small></div>
-      <p class="muted">A ação testa uma habilidade social contra a Defesa em Intriga do alvo. O impacto por grau é configurável pela mesa nesta versão; não representa uma fórmula oficial automática.</p>
-      <label>Impacto de Compostura por grau de sucesso<input type="number" min="0" max="20" step="1" name="intrigueImpactPerDegree" value="1"></label>
+      <p class="muted">A Influência de um sucesso é calculada pela graduação da habilidade × graus de sucesso. A Disposição do alvo reduz a Influência recebida; o restante reduz Compostura.</p>
+      <div class="resource-grid">
+        <label class="resource"><span>Disposição deste personagem</span><input type="number" min="1" max="7" name="system.intrigueDisposition" value="{{system.intrigueDisposition}}"><small>Quanto maior, mais Influência é absorvida antes de atingir a Compostura.</small></label>
+        <label class="resource"><span>Frustração atual</span><strong>{{system.intrigueFrustration}}</strong><small>−1 dado em Persuasão e Enganação por ponto durante a intriga.</small></label>
+      </div>
+      <p class="muted">Frustração: o defensor pode aceitar pontos para reduzir a Influência recebida em valor igual à sua Vontade por ponto. Se ultrapassar Vontade, é derrotado. Ao encerrar a intriga, a Frustração é zerada.</p>
+      <label>Pontos de Frustração que o alvo aceitará nesta ação<input type="number" min="0" max="7" step="1" name="acceptedFrustration" value="0"></label>
       <div class="intrigue-actions">
-        <button type="button" data-intrigue-action="persuasion">Pressionar (Persuasão)</button>
-        <button type="button" data-intrigue-action="deception">Enganar (Enganação)</button>
-        <button type="button" data-intrigue-action="status">Invocar Status</button>
-        <button type="button" data-intrigue-action="cunning">Manobra (Astúcia)</button>
+        <button type="button" data-intrigue-start>Iniciar intriga (este personagem)</button>
+        <button type="button" data-intrigue-end>Encerrar intriga e limpar Frustração</button>
+        <button type="button" data-intrigue-action="persuasion">Influenciar (Persuasão)</button>
+        <button type="button" data-intrigue-action="deception">Influenciar (Enganação)</button>
       </div>
     </section>
 
     <section class="panel combat-panel">
-      <div class="section-heading"><h2>Combate</h2><button type="button" data-combat-initiative>Rolar iniciativa</button></div>
-      <p class="muted">Iniciativa: teste de Agilidade com Quickness/Rapidez. Para atacar, selecione um token inimigo como alvo no canvas e use uma arma equipada.</p>
+      <div class="section-heading"><h2>Combate</h2><div><button type="button" data-combat-initiative>Rolar iniciativa</button><button type="button" data-combat-recover>Recuperar Saúde após combate</button></div></div>
+      <p class="muted">Iniciativa: teste de Agilidade com Quickness/Rapidez. Para atacar, selecione um token inimigo no canvas e use uma arma equipada. O botão de recuperação remove apenas dano temporário de Saúde; Injúrias e Feridas exigem recuperação própria. A ordem de turnos e a economia de ações continuam sob controle do Narrador nesta etapa.</p>
       <div class="inventory-list">
         {{#each equippedWeapons as |weapon|}}
           <div class="inventory-row"><span><strong>{{weapon.name}}</strong></span><small>{{weapon.system.specialty}} · dano por {{weapon.system.damageAbility}} {{weapon.system.damageModifier}}</small><button type="button" data-combat-attack="{{weapon.id}}">Atacar alvo</button></div>

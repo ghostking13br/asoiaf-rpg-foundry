@@ -6,7 +6,7 @@ import { AsoiafActor, AsoiafItem } from "./documents.mjs";
 import { AsoiafActorSheet, AsoiafItemSheet } from "./sheets.mjs";
 
 Hooks.once("init", () => {
-  console.log("[ASOIAF RPG] Inicializando sistema comunitário v0.3.0.");
+  console.log("[ASOIAF RPG] Inicializando sistema comunitário.");
   CONFIG.Actor.documentClass = AsoiafActor;
   CONFIG.Item.documentClass = AsoiafItem;
   Object.assign(CONFIG.Actor.dataModels, {
