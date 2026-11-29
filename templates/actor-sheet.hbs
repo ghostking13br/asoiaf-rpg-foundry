@@ -74,14 +74,14 @@
       <label class="resource"><span>Compostura atual / máximo</span><div class="inline-inputs"><input type="number" min="0" name="system.composure.value" value="{{system.composure.value}}" title="Compostura atual"><b>/</b><input type="number" min="1" name="system.composure.max" value="{{system.composure.max}}" title="Compostura máxima configurável"></div><small class="muted">Referência por Vontade: {{composureDerivedMax}}</small></label>
       <label class="resource"><span>Defesa em combate</span><strong>{{derived.combatDefense}}</strong><small>Base {{derived.combatDefenseBase}} · Ajuste manual</small><input type="number" name="system.combatDefenseModifier" value="{{system.combatDefenseModifier}}" step="1"></label>
       <label class="resource"><span>Defesa em intriga</span><strong>{{derived.intrigueDefense}}</strong><small>Base {{derived.intrigueDefenseBase}} · Ajuste manual</small><input type="number" name="system.intrigueDefenseModifier" value="{{system.intrigueDefenseModifier}}" step="1"></label>
-      <label class="resource"><span>Pontos de Destino</span><strong>{{system.destiny}}</strong></label>
+      <label class="resource"><span>Pontos de Destino disponíveis</span><input type="number" min="0" name="system.destiny" value="{{system.destiny}}"></label>
       <label class="resource"><span>XP total</span><input type="number" min="0" name="system.experience" value="{{system.experience}}"></label>
       <label class="resource"><span>XP gasto</span><input type="number" min="0" name="system.experienceSpent" value="{{system.experienceSpent}}"></label>
       <label class="resource"><span>XP disponível</span><strong>{{experienceBalance.available}}</strong></label>
     </section>
 
     <section class="panel">
-      <div class="section-heading"><h2>Destino</h2><small>Gastar recupera-se por objetivo de história; queimar é permanente.</small></div>
+      <div class="section-heading"><h2>Destino</h2><small>Gastar pode ser recuperado por objetivo de história; queimar é permanente; investir vincula o ponto a uma Qualidade até ser liberado pelo Narrador.</small></div>
       <div class="destiny-controls">
         <span>Disponíveis: <strong>{{system.destiny}}</strong></span>
         <span>Gastos: <strong>{{system.destinySpent}}</strong></span>
@@ -89,6 +89,8 @@
         <span>Investidos: <strong>{{system.destinyInvested}}</strong></span>
         <button type="button" data-destiny-action="spend">Gastar 1</button>
         <button type="button" data-destiny-action="burn">Queimar 1</button>
+        <button type="button" data-destiny-action="invest">Investir 1</button>
+        <button type="button" data-destiny-action="releaseInvested">Liberar investido</button>
         <button type="button" data-destiny-action="refresh">Recuperar gastos</button>
       </div>
     </section>
