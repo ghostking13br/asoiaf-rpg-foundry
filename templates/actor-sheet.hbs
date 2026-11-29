@@ -120,6 +120,17 @@
       </div>
     </details>
 
+
+    <section class="panel combat-panel">
+      <div class="section-heading"><h2>Combate</h2><button type="button" data-combat-initiative>Rolar iniciativa</button></div>
+      <p class="muted">Iniciativa: teste de Agilidade com Quickness/Rapidez. Para atacar, selecione um token inimigo como alvo no canvas e use uma arma equipada.</p>
+      <div class="inventory-list">
+        {{#each equippedWeapons as |weapon|}}
+          <div class="inventory-row"><span><strong>{{weapon.name}}</strong></span><small>{{weapon.system.specialty}} · dano por {{weapon.system.damageAbility}} {{weapon.system.damageModifier}}</small><button type="button" data-combat-attack="{{weapon.id}}">Atacar alvo</button></div>
+        {{else}}<p class="muted">Equipe uma arma no inventário para habilitar ataques.</p>{{/each}}
+      </div>
+    </section>
+
     <section class="panel">
       <div class="section-heading"><h2>Habilidades</h2><small>Graduação = dados de teste · Especialidade = dados de bônus · Última coluna = bônus legado 0.1.x</small></div>
       <div class="test-controls">
