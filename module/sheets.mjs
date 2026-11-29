@@ -37,6 +37,7 @@ export class AsoiafActorSheet extends HandlebarsActorSheet {
         .sort((a,b) => a.name.localeCompare(b.name, game.i18n.lang))
         .map(house => ({ uuid: house.uuid, name: house.name, selected: house.uuid === actor.system.houseUuid }));
       context.healthDerivedMax = context.derived.healthMax;
+      context.experienceBalance = actor.getExperienceBalance?.() ?? {total:actor.system.experience||0,spent:actor.system.experienceSpent||0,available:0};
       context.composureDerivedMax = context.derived.composureMax;
     }
     context.abilities = Object.entries(CONFIG.ASOIAF.abilities).map(([key,label]) => ({
@@ -95,19 +96,26 @@ export class AsoiafActorSheet extends HandlebarsActorSheet {
         }
         return;
       }
-      const button=event.target.closest("[data-combat-initiative],[data-combat-attack],[data-intrigue-action],[data-roll-ability],[data-delete-item],[data-create-item],[data-add-specialty],[data-delete-specialty],[data-destiny-action],[data-open-item]");
+      const button=event.target.closest("[data-combat-initiative],[data-combat-attack],[data-intrigue-action],[data-intrigue-start],[data-intrigue-end],[data-combat-recover],[data-roll-ability],[data-delete-item],[data-create-item],[data-add-specialty],[data-delete-specialty],[data-destiny-action],[data-open-item]");
       if(!button || !this.element.contains(button) || button.disabled || button.dataset.busy==="true") return;
       event.preventDefault();
       button.dataset.busy="true"; button.disabled=true;
       try {
-        if(button.hasAttribute("data-combat-initiative")) {
+        if(button.hasAttribute("data-intrigue-start")) {
+          await this.actor.startIntrigue();
+        } else if(button.hasAttribute("data-intrigue-end")) {
+          await this.actor.endIntrigue();
+        } else if(button.hasAttribute("data-combat-recover")) {
+          await this.actor.applyHealthChange(Number(this.actor.system.health?.max||this.actor.getDerivedStats().healthMax));
+          ui.notifications.info("Dano temporário de Saúde removido. Injúrias e Feridas permanecem.");
+        } else if(button.hasAttribute("data-combat-initiative")) {
           await this.actor.rollCombatInitiative();
         } else if(button.hasAttribute("data-intrigue-action")) {
           const targetToken=[...game.user.targets][0];
           if(!targetToken?.actor) { ui.notifications.warn("Selecione um alvo no canvas antes de iniciar uma ação de intriga."); return; }
           const ability=button.dataset.intrigueAction;
-          const impact=Number(this.element.querySelector("[name=intrigueImpactPerDegree]")?.value||1);
-          await this.actor.rollIntrigueAction(targetToken.actor,ability,impact);
+          const acceptedFrustration=Number(this.element.querySelector("[name=acceptedFrustration]")?.value||0);
+          await this.actor.rollIntrigueAction(targetToken.actor,ability,{acceptedFrustration});
         } else if(button.hasAttribute("data-combat-attack")) {
           const targetToken=[...game.user.targets][0];
           if(!targetToken?.actor) { ui.notifications.warn("Selecione um alvo no canvas do Foundry antes de atacar."); return; }
