@@ -11,6 +11,7 @@ Sistema comunitário independente para campanhas de intriga política, casas nob
 - Saúde e Compostura atuais e máximas podem ser editadas separadamente. O máximo é preservado ao abrir a ficha; valores de referência calculados por Resistência e Vontade são exibidos como orientação.
 - Novos personagens começam com Saúde máxima 6 e Compostura máxima 6, correspondentes aos atributos padrão 2.
 - As cartas de rolagem mostram dados de teste, bônus, penalidades, dados mantidos, fórmula e resultado.
+- A ficha inclui um guia contextual sobre recursos, habilidades, especialidades, defesas e inventário.
 - A ficha apresenta uma explicação resumida do funcionamento dos testes e identifica a coluna de bônus legado da versão 0.1.x.
 
 A seleção de imagens utiliza os controles padrão de edição do Foundry. A validação visual e de seleção de arquivos deve ser confirmada no Foundry V14.371. O token independente configura a imagem do Prototype Token; tokens já colocados no canvas podem exigir atualização manual conforme o comportamento de sincronização do Foundry.
