@@ -28,4 +28,3 @@
 - Character, NPC, and noble house Actor types.
 - Weapon, armor, equipment, quality, and injury Item types.
 - Basic ability rolls and embedded inventory creation.
-
