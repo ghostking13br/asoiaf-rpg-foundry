@@ -1,4 +1,4 @@
-import { buildTestPool, resolveTestResult, calculateDerivedStats } from "./rules.mjs";
+import { buildTestPool, resolveTestResult, calculateDerivedStats, calculateCombatDamage } from "./rules.mjs";
 
 const ABILITY_LABELS = {
   agility:"Agilidade", animalHandling:"Lidar com Animais", athletics:"Atletismo",
@@ -60,6 +60,58 @@ export class AsoiafActor extends Actor {
       flags:{"asoiaf-rpg-foundry":{ability,...resolution,formula:pool.formula}}
     });
     return {roll,...resolution,pool};
+  }
+
+
+  async rollCombatInitiative() {
+    const specialties=Array.isArray(this.system.specialtyDetails)?this.system.specialtyDetails:[];
+    const quickness=specialties.find(entry=>entry.ability==="agility"&&["quickness","rapidez"].includes(String(entry.name).toLowerCase()));
+    const result=await this.rollAbility("agility",{specialtyId:quickness?.id||null});
+    if(!game.combat) { ui.notifications.warn("Inicie um combate no painel de Combate antes de registrar a iniciativa."); return result; }
+    const combatant=game.combat.combatants.find(entry=>entry.actorId===this.id);
+    if(!combatant) { ui.notifications.warn("Adicione o token deste personagem ao encontro antes de rolar iniciativa."); return result; }
+    await combatant.update({initiative:result.result});
+    ui.notifications.info(`Iniciativa de ${this.name}: ${result.result}.`);
+    return result;
+  }
+
+  async rollCombatAttack(target,weaponId) {
+    const weapon=this.items.get(weaponId);
+    if(!weapon||weapon.type!=="weapon") throw new Error("Selecione uma arma válida.");
+    if(!target || (!target.isOwner&&!game.user.isGM)) { ui.notifications.warn("Você não tem permissão para aplicar dano a este alvo."); return null; }
+    const range=String(weapon.system.rangeCategory||"melee").toLowerCase();
+    const attackAbility=/ranged|range|dist[aâ]ncia|marksmanship|long|close/.test(range)?"marksmanship":"fighting";
+    const rank=clamp(foundry.utils.getProperty(this.system,`abilities.${attackAbility}`),1,7);
+    const specialties=Array.isArray(this.system.specialtyDetails)?this.system.specialtyDetails:[];
+    const specialtyName=String(weapon.system.specialty||"").trim().toLowerCase();
+    const selected=specialtyName?specialties.find(entry=>entry.ability===attackAbility&&String(entry.name).toLowerCase()===specialtyName):null;
+    const specialtyRank=selected?clamp(selected.rank,0,rank):clamp(foundry.utils.getProperty(this.system,`specialties.${attackAbility}`),0,rank);
+    const trainingRequired=clamp(weapon.system.trainingBonusDice,0,7);
+    const trainingPenalty=Math.max(0,trainingRequired-specialtyRank);
+    const derived=this.getDerivedStats();
+    const pool=buildTestPool({rank,bonusDice:specialtyRank,penaltyDice:derived.penaltyDice+trainingPenalty});
+    const targetDerived=target.getDerivedStats?.()||{};
+    const targetDefense=Number(targetDerived.combatDefense??target.system.defense??0);
+    const roll=await new Roll(pool.formula).evaluate();
+    const resolution=resolveTestResult({diceTotal:roll.total,injuryCount:derived.injuries,difficulty:targetDefense});
+    const piercingMatch=String(weapon.system.qualities||"").match(/piercing\\s*(\\d+)/i);
+    const damage=resolution.success?calculateCombatDamage({
+      damageRank:foundry.utils.getProperty(this.system,`abilities.${weapon.system.damageAbility||"athletics"}`)??2,
+      damageModifier:weapon.system.damageModifier,degrees:resolution.degrees,
+      armorRating:targetDerived.armorRating||0,piercing:piercingMatch?Number(piercingMatch[1]):0
+    }):calculateCombatDamage({});
+    if(damage.damage>0) await target.applyHealthChange(-damage.damage);
+    const health=target.system.health?.value??"—";
+    const flavor=[
+      `<strong>${this.name}</strong> ataca <strong>${target.name}</strong> com ${weapon.name}.`,
+      `Teste: ${attackAbility==="fighting"?"Luta":"Pontaria"} · ${pool.formula} · Penalidades: ${pool.penaltyDice}`,
+      `Resultado: <strong>${resolution.result}</strong> contra Defesa ${targetDefense}.`,
+      resolution.success?`Acerto: ${resolution.degrees} grau(s) de sucesso.`:"Ataque não superou a Defesa em Combate.",
+      `Dano: ${damage.baseDamage} × ${damage.degrees} = ${damage.rawDamage}; Armadura efetiva: ${damage.effectiveArmor}; aplicado: <strong>${damage.damage}</strong>.`,
+      `Saúde restante de ${target.name}: <strong>${health}</strong>.`
+    ].join("<br>");
+    await roll.toMessage({speaker:ChatMessage.getSpeaker({actor:this}),flavor,flags:{"asoiaf-rpg-foundry":{combat:true,attacker:this.uuid,target:target.uuid,weapon:weapon.id,...resolution,...damage}}});
+    return {roll,...resolution,pool,damage,target};
   }
 
   async spendDestiny(mode="spend") {
