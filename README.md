@@ -4,6 +4,16 @@ Sistema comunitário independente para campanhas de intriga política, casas nob
 
 > **Propriedade intelectual:** projeto não oficial, sem afiliação ou endosso da Green Ronin Publishing, de George R. R. Martin ou de outros detentores de direitos. O repositório contém código e textos de interface originais. Não distribui digitalizações, ilustrações, tabelas, descrições extensas, personagens prontos ou texto dos livros. O usuário deve possuir e consultar sua própria edição para regras completas e opções de personagem.
 
+## Versão 0.3.0 — fundação de combate
+
+- Rolar iniciativa de Agilidade com bônus da especialidade Quickness/Rapidez e registrar o resultado no combatente correspondente do encontro ativo.
+- Atacar o primeiro token marcado como alvo no canvas com uma arma equipada. Armas corpo a corpo usam Luta; armas de alcance usam Pontaria.
+- Aplicar especialidade da arma, penalidades por requisito de treinamento não atendido, injúrias e penalidades de ferida grave.
+- Calcular dano como dano-base da arma (graduação da habilidade indicada + modificador) multiplicado pelos graus de sucesso, reduzido pela Armadura do alvo. A propriedade textual Piercing N permite ignorar N pontos de Armadura.
+- Aplicar o dano restante à Saúde do alvo e publicar uma carta detalhada no chat.
+
+Esta é uma primeira automação de combate, não um rastreador completo de ações. O Narrador ainda controla manualmente a ordem dos turnos, ações maiores/menores, movimento, alcance/distância, desempate de iniciativa, mitigação por injúrias/feridas e efeitos especiais de qualidades. O fluxo usa o primeiro alvo selecionado no canvas. As fórmulas centrais foram conferidas com o Quick-Start público; opções e erratas da edição brasileira devem ser verificadas na mesa antes de tratar todas as exceções como automáticas.
+
 ## Versão 0.2.3 — correção dos seletores de imagem
 
 Corrige os seletores de imagem das fichas ApplicationV2: clicar no retrato ou no botão abre o FilePicker nativo do Foundry V14, e o caminho escolhido é salvo diretamente no Actor. Personagens, NPCs e Casas passam a ter seletores independentes para retrato (`img`) e imagem do token (`prototypeToken.texture.src`). A imagem do token define a textura do Prototype Token; tokens já existentes no canvas podem precisar ser atualizados individualmente.
