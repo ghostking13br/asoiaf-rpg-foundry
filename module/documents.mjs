@@ -49,7 +49,8 @@ export class AsoiafActor extends Actor {
     const outcome=resolution.difficulty===null?"Teste livre":`Dificuldade ${resolution.difficulty}: ${resolution.success?`sucesso (${resolution.degrees} grau(s))`:"falha"}`;
     const flavor=[
       `<strong>${this.name}</strong> — Teste de ${label}${specialtyText}`,
-      `Dados de teste: ${pool.testDice} · Dados de bônus: ${pool.bonusDice} · Dados mantidos: ${pool.keptDice} · Dados de penalidade: ${pool.penaltyDice}`,\n      `Fórmula rolada: ${pool.formula}`,
+      `Dados de teste: ${pool.testDice} · Dados de bônus: ${pool.bonusDice} · Dados mantidos: ${pool.keptDice} · Dados de penalidade: ${pool.penaltyDice}`,
+      `Fórmula rolada: ${pool.formula}`,
       `Modificador final: ${resolution.modifier>=0?"+":""}${resolution.modifier} · Resultado: <strong>${resolution.result}</strong>`,
       outcome
     ].join("<br>");
