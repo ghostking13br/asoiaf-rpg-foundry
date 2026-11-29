@@ -27,6 +27,8 @@ export class AsoiafActorSheet extends HandlebarsActorSheet {
     context.isHouse = actor.type === "house";
     context.isCharacter = ["character","npc"].includes(actor.type);
     context.derived = actor.getDerivedStats?.() ?? {};
+    context.portraitImage = actor.img || "icons/svg/mystery-man.svg";
+    context.tokenImage = actor.prototypeToken?.texture?.src || context.portraitImage;
     if (context.isCharacter) {
       // Max values are intentionally editable: attribute growth may increase them,
       // but opening the sheet must never overwrite a player's current/max resources.
@@ -34,7 +36,6 @@ export class AsoiafActorSheet extends HandlebarsActorSheet {
         .filter(candidate => candidate.type === "house")
         .sort((a,b) => a.name.localeCompare(b.name, game.i18n.lang))
         .map(house => ({ uuid: house.uuid, name: house.name, selected: house.uuid === actor.system.houseUuid }));
-      context.tokenImage = actor.prototypeToken?.texture?.src || actor.img || "icons/svg/mystery-man.svg";
       context.healthDerivedMax = context.derived.healthMax;
       context.composureDerivedMax = context.derived.composureMax;
     }
@@ -63,6 +64,36 @@ export class AsoiafActorSheet extends HandlebarsActorSheet {
     const signal=replaceRenderListeners(this);
     this.element.addEventListener("click",async event=>{
       if(!isElement(event.target)) return;
+      const imageControl=event.target.closest("[data-select-image]");
+      if(imageControl && this.element.contains(imageControl)) {
+        event.preventDefault();
+        const field=imageControl.dataset.selectImage;
+        const allowedFields=new Set(["img","prototypeToken.texture.src"]);
+        if(!allowedFields.has(field)) {
+          ui.notifications.warn("Campo de imagem não permitido.");
+          return;
+        }
+        const current=field==="img" ? this.actor.img : this.actor.prototypeToken?.texture?.src;
+        try {
+          new FilePicker({
+            type:"image",
+            current:current || "",
+            callback:async path=>{
+              try {
+                await this.actor.update({[field]:path});
+                ui.notifications.info(field==="img" ? "Retrato atualizado." : "Imagem do token atualizada.");
+              } catch(error) {
+                console.error("[ASOIAF RPG] Falha ao salvar imagem:",error);
+                ui.notifications.error("Não foi possível salvar a imagem selecionada.");
+              }
+            }
+          }).render(true);
+        } catch(error) {
+          console.error("[ASOIAF RPG] Não foi possível abrir o seletor de imagens:",error);
+          ui.notifications.error("Não foi possível abrir o seletor de imagens do Foundry.");
+        }
+        return;
+      }
       const button=event.target.closest("[data-roll-ability],[data-delete-item],[data-create-item],[data-add-specialty],[data-delete-specialty],[data-destiny-action],[data-open-item]");
       if(!button || !this.element.contains(button) || button.disabled || button.dataset.busy==="true") return;
       event.preventDefault();
