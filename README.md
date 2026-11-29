@@ -4,6 +4,10 @@ Sistema comunitário independente para campanhas de intriga política, casas nob
 
 > **Propriedade intelectual:** projeto não oficial, sem afiliação ou endosso da Green Ronin Publishing, de George R. R. Martin ou de outros detentores de direitos. O repositório contém código e textos de interface originais. Não distribui digitalizações, ilustrações, tabelas, descrições extensas, personagens prontos ou texto dos livros. O usuário deve possuir e consultar sua própria edição para regras completas e opções de personagem.
 
+## Versão 0.2.3 — correção dos seletores de imagem
+
+Corrige os seletores de imagem das fichas ApplicationV2: clicar no retrato ou no botão abre o FilePicker nativo do Foundry V14, e o caminho escolhido é salvo diretamente no Actor. Personagens, NPCs e Casas passam a ter seletores independentes para retrato (`img`) e imagem do token (`prototypeToken.texture.src`). A imagem do token define a textura do Prototype Token; tokens já existentes no canvas podem precisar ser atualizados individualmente.
+
 ## Versão 0.2.2 — melhorias de ficha
 
 - Retrato do personagem e imagem do token são configurados separadamente. O retrato usa a imagem do Actor; o token usa a textura do Prototype Token do Foundry.
