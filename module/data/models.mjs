@@ -21,7 +21,7 @@ const specialtyEntrySchema = () => new SchemaField({
 export class CharacterData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
-      concept: textField(), house: textField(), title: textField(),
+      concept: textField(), house: textField(), houseUuid: textField(), title: textField(),
       age: new NumberField({ integer: true, min: 0, initial: 18 }),
       gender: textField(), description: textField(), biography: textField(),
       abilities: new SchemaField(abilitySchema()),
