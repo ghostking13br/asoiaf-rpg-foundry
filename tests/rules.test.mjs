@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buildTestPool, resolveTestResult, calculateDerivedStats, calculateCombatDamage, resolveIntrigueAction, ABILITY_KEYS } from "../module/rules.mjs";
+import { buildTestPool, resolveTestResult, calculateDerivedStats, calculateCombatDamage, resolveIntrigueAction, calculateCombatTurnActions, calculateExperienceBalance, ABILITY_KEYS } from "../module/rules.mjs";
 
 test("SIFRP ability list contains 19 abilities",()=>assert.equal(ABILITY_KEYS.length,19));
 test("bonus dice are rolled and lowest dice are dropped",()=>{
@@ -67,10 +67,32 @@ test("manual defense modifiers are added without replacing derived bases",()=>{
   assert.equal(stats.combatDefenseBase,10); assert.equal(stats.combatDefense,12);
   assert.equal(stats.intrigueDefenseBase,12); assert.equal(stats.intrigueDefense,11);
 });
-test("intrigue action deals configured composure impact per degree only on success",()=>{
-  const success=resolveIntrigueAction({diceTotal:17,difficulty:7,impactPerDegree:2});
-  assert.equal(success.degrees,3); assert.equal(success.composureDamage,6);
-  const failure=resolveIntrigueAction({diceTotal:5,difficulty:10,impactPerDegree:2});
-  assert.equal(failure.success,false); assert.equal(failure.composureDamage,0);
+test("intrigue influence is ability rank times degrees, reduced by disposition",()=>{
+  const result=resolveIntrigueAction({diceTotal:17,difficulty:7,abilityRank:3,disposition:4,will:3});
+  assert.equal(result.degrees,3);
+  assert.equal(result.influenceEarned,9);
+  assert.equal(result.dispositionReduction,4);
+  assert.equal(result.composureDamage,5);
 });
-test("intrigue impact is clamped at zero",()=>assert.equal(resolveIntrigueAction({diceTotal:15,difficulty:5,impactPerDegree:-4}).composureDamage,0));
+test("accepted frustration reduces influence by defender Will and adds penalty dice",()=>{
+  const result=resolveIntrigueAction({diceTotal:17,difficulty:7,abilityRank:3,disposition:1,will:3,acceptedFrustration:2});
+  assert.equal(result.frustrationReduction,6);
+  assert.equal(result.composureDamage,2);
+  assert.equal(result.frustrationPenaltyDice,2);
+});
+test("frustration above Will defeats defender",()=>{
+  const result=resolveIntrigueAction({diceTotal:17,difficulty:7,abilityRank:3,disposition:1,will:2,acceptedFrustration:3});
+  assert.equal(result.defeatedByFrustration,true);
+});
+test("failed intrigue test produces no influence",()=>{
+  const result=resolveIntrigueAction({diceTotal:5,difficulty:10,abilityRank:4,disposition:1,will:2,acceptedFrustration:1});
+  assert.equal(result.influenceEarned,0);
+  assert.equal(result.composureDamage,0);
+});
+test("combat action budget clamps negative values",()=>{
+  assert.deepEqual(calculateCombatTurnActions({major:-1,minor:2}),{major:0,minor:2,free:0});
+});
+test("experience balance separates earned, spent and available XP",()=>{
+  assert.deepEqual(calculateExperienceBalance(210,80),{total:210,spent:80,available:130,overSpent:false});
+  assert.equal(calculateExperienceBalance(10,15).overSpent,true);
+});
