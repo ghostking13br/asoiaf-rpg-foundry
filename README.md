@@ -4,6 +4,17 @@ Sistema comunitário independente para campanhas de intriga política, casas nob
 
 > **Propriedade intelectual:** projeto não oficial, sem afiliação ou endosso da Green Ronin Publishing, de George R. R. Martin ou de outros detentores de direitos. O repositório contém código e textos de interface originais. Não distribui digitalizações, ilustrações, tabelas, descrições extensas, personagens prontos ou texto dos livros. O usuário deve possuir e consultar sua própria edição para regras completas e opções de personagem.
 
+## Versão 0.2.2 — melhorias de ficha
+
+- Retrato do personagem e imagem do token são configurados separadamente. O retrato usa a imagem do Actor; o token usa a textura do Prototype Token do Foundry.
+- Personagens e NPCs podem ser vinculados a um Actor do tipo Casa por UUID, mantendo o vínculo mesmo se a Casa for renomeada.
+- Saúde e Compostura atuais e máximas podem ser editadas separadamente. O máximo é preservado ao abrir a ficha; valores de referência calculados por Resistência e Vontade são exibidos como orientação.
+- Novos personagens começam com Saúde máxima 6 e Compostura máxima 6, correspondentes aos atributos padrão 2.
+- As cartas de rolagem mostram dados de teste, bônus, penalidades, dados mantidos, fórmula e resultado.
+- A ficha apresenta uma explicação resumida do funcionamento dos testes e identifica a coluna de bônus legado da versão 0.1.x.
+
+A seleção de imagens utiliza os controles padrão de edição do Foundry. A validação visual e de seleção de arquivos deve ser confirmada no Foundry V14.371. O token independente configura a imagem do Prototype Token; tokens já colocados no canvas podem exigir atualização manual conforme o comportamento de sincronização do Foundry.
+
 ## Versão 0.2.1 — correção de inicialização
 
 Corrige a falha de inicialização no Foundry V14 causada pelo reaproveitamento de uma instância `DataField` já vinculada a outro campo. O campo de especialidades agora cria uma nova instância `SchemaField` para cada definição de schema. A versão mantém os dados existentes e não exige recriar mundos ou personagens.
