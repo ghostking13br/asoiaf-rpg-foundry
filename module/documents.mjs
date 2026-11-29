@@ -78,7 +78,8 @@ export class AsoiafActor extends Actor {
   async rollCombatAttack(target,weaponId) {
     const weapon=this.items.get(weaponId);
     if(!weapon||weapon.type!=="weapon") throw new Error("Selecione uma arma válida.");
-    if(!target || (!target.isOwner&&!game.user.isGM)) { ui.notifications.warn("Você não tem permissão para aplicar dano a este alvo."); return null; }
+    if(!target || typeof target.applyHealthChange!=="function") { ui.notifications.warn("O alvo precisa ser um personagem deste sistema."); return null; }
+    if(!target.isOwner&&!game.user.isGM) { ui.notifications.warn("Você não tem permissão para aplicar dano a este alvo."); return null; }
     const range=String(weapon.system.rangeCategory||"melee").toLowerCase();
     const attackAbility=/ranged|range|dist[aâ]ncia|marksmanship|long|close/.test(range)?"marksmanship":"fighting";
     const rank=clamp(foundry.utils.getProperty(this.system,`abilities.${attackAbility}`),1,7);
@@ -94,7 +95,7 @@ export class AsoiafActor extends Actor {
     const targetDefense=Number(targetDerived.combatDefense??target.system.defense??0);
     const roll=await new Roll(pool.formula).evaluate();
     const resolution=resolveTestResult({diceTotal:roll.total,injuryCount:derived.injuries,difficulty:targetDefense});
-    const piercingMatch=String(weapon.system.qualities||"").match(/piercing\\s*(\\d+)/i);
+    const piercingMatch=String(weapon.system.qualities||"").match(/piercing\s*(\d+)/i);
     const damage=resolution.success?calculateCombatDamage({
       damageRank:foundry.utils.getProperty(this.system,`abilities.${weapon.system.damageAbility||"athletics"}`)??2,
       damageModifier:weapon.system.damageModifier,degrees:resolution.degrees,
