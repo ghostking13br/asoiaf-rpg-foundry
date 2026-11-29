@@ -32,7 +32,7 @@ export function resolveTestResult({diceTotal=0,modifier=0,injuryCount=0,armorPen
   return {result,modifier:finalModifier,difficulty:target,success,degrees:success?1+Math.floor((result-target)/5):0};
 }
 
-export function calculateDerivedStats({abilities={},specialties=[],armorItems=[],weapons=[],injuries=0,wounds=0}={}) {
+export function calculateDerivedStats({abilities={},specialties=[],armorItems=[],weapons=[],injuries=0,wounds=0,combatDefenseModifier=0,intrigueDefenseModifier=0}={}) {
   const get=key=>Number(abilities[key]??2);
   const wornArmor=[...armorItems].filter(item=>item?.system?.equipped)
     .sort((a,b)=>Number(b.system.armorRating||0)-Number(a.system.armorRating||0))[0];
@@ -49,8 +49,12 @@ export function calculateDerivedStats({abilities={},specialties=[],armorItems=[]
   return {
     healthMax:get("endurance")*3,
     composureMax:get("will")*3,
-    intrigueDefense:get("awareness")+get("cunning")+get("status"),
-    combatDefense:get("agility")+athletics+get("awareness")+defensiveBonus-armorPenalty,
+    intrigueDefense:get("awareness")+get("cunning")+get("status")+Number(intrigueDefenseModifier||0),
+    intrigueDefenseBase:get("awareness")+get("cunning")+get("status"),
+    intrigueDefenseModifier:Number(intrigueDefenseModifier||0),
+    combatDefense:get("agility")+athletics+get("awareness")+defensiveBonus-armorPenalty+Number(combatDefenseModifier||0),
+    combatDefenseBase:get("agility")+athletics+get("awareness")+defensiveBonus-armorPenalty,
+    combatDefenseModifier:Number(combatDefenseModifier||0),
     armorRating,armorPenalty,armorBulk:bulk,defensiveBonus,
     passiveAwareness:get("awareness")*4,
     passiveWill:get("will")*4,
@@ -72,4 +76,12 @@ export function calculateCombatDamage({damageRank=0,damageModifier=0,degrees=0,a
   const armorIgnored=Math.min(armor,Math.max(0,Number(piercing)||0));
   const effectiveArmor=armor-armorIgnored;
   return {baseDamage:Math.max(0,rank+modifier),degrees:successDegrees,rawDamage,armorRating:armor,armorIgnored,effectiveArmor,damage:Math.max(0,rawDamage-effectiveArmor)};
+}
+
+
+/** Resolve a social/intrigue test against the target's Intrigue Defense. */
+export function resolveIntrigueAction({diceTotal=0,modifier=0,injuryCount=0,difficulty=0,impactPerDegree=1}={}) {
+  const test=resolveTestResult({diceTotal,modifier,injuryCount,difficulty});
+  const impact=Math.max(0,Number(impactPerDegree)||0);
+  return {...test,impactPerDegree:impact,composureDamage:test.success?test.degrees*impact:0};
 }
