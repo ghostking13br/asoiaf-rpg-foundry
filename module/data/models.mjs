@@ -113,4 +113,3 @@ export class WoundData extends BaseItemData {
     return { ...super.defineSchema(), location: textField(), recovery: textField(), recoveryDifficulty: new NumberField({ integer: true, min: 0, initial: 9 }) };
   }
 }
-
