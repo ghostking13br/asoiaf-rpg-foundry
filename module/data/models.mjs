@@ -30,7 +30,7 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       specialtyDetails: new ArrayField(specialtyEntrySchema()),
       health: new SchemaField({
         value: new NumberField({ integer: true, min: 0, initial: 9 }),
-        max: new NumberField({ integer: true, min: 1, initial: 9 })
+        max: new NumberField({ integer: true, min: 1, initial: 6 })
       }),
       composure: new SchemaField({
         value: new NumberField({ integer: true, min: 0, initial: 9 }),
