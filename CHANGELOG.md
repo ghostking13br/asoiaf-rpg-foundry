@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+- Fix Foundry V14 startup failure caused by reusing the specialty entry `SchemaField` across Actor schemas.
+- Create a fresh specialty entry field whenever the character schema is defined, preserving existing specialty data and field defaults.
+- Add regression coverage to reject reused `DataField` instances across schemas and array definitions.
+
 ## 0.2.0
 - Expand the character model to the 19 abilities used by SIFRP/Chronicle.
 - Add multiple named specialties per ability while preserving legacy specialty bonus fields from 0.1.x.
@@ -23,3 +28,4 @@
 - Character, NPC, and noble house Actor types.
 - Weapon, armor, equipment, quality, and injury Item types.
 - Basic ability rolls and embedded inventory creation.
+
