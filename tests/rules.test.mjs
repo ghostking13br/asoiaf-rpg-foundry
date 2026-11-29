@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buildTestPool, resolveTestResult, calculateDerivedStats, calculateCombatDamage, ABILITY_KEYS } from "../module/rules.mjs";
+import { buildTestPool, resolveTestResult, calculateDerivedStats, calculateCombatDamage, resolveIntrigueAction, ABILITY_KEYS } from "../module/rules.mjs";
 
 test("SIFRP ability list contains 19 abilities",()=>assert.equal(ABILITY_KEYS.length,19));
 test("bonus dice are rolled and lowest dice are dropped",()=>{
@@ -60,3 +60,17 @@ test("piercing ignores armor up to its rating",()=>{
   assert.equal(result.effectiveArmor,3); assert.equal(result.damage,3);
 });
 test("combat damage cannot become negative",()=>assert.equal(calculateCombatDamage({damageRank:1,degrees:1,armorRating:8}).damage,0));
+
+
+test("manual defense modifiers are added without replacing derived bases",()=>{
+  const stats=calculateDerivedStats({abilities:{agility:3,athletics:4,awareness:3,cunning:4,status:5},combatDefenseModifier:2,intrigueDefenseModifier:-1});
+  assert.equal(stats.combatDefenseBase,10); assert.equal(stats.combatDefense,12);
+  assert.equal(stats.intrigueDefenseBase,12); assert.equal(stats.intrigueDefense,11);
+});
+test("intrigue action deals configured composure impact per degree only on success",()=>{
+  const success=resolveIntrigueAction({diceTotal:17,difficulty:7,impactPerDegree:2});
+  assert.equal(success.degrees,3); assert.equal(success.composureDamage,6);
+  const failure=resolveIntrigueAction({diceTotal:5,difficulty:10,impactPerDegree:2});
+  assert.equal(failure.success,false); assert.equal(failure.composureDamage,0);
+});
+test("intrigue impact is clamped at zero",()=>assert.equal(resolveIntrigueAction({diceTotal:15,difficulty:5,impactPerDegree:-4}).composureDamage,0));
