@@ -160,3 +160,10 @@
 }
 .image-picker-button:hover { background:#8d2929; }
 .portrait-control .profile { cursor:pointer; }
+
+/* v0.5.0 intrigue and combat controls */
+.intrigue-actions { display:flex;gap:7px;flex-wrap:wrap;margin-top:10px; }
+.intrigue-actions button,.combat-panel button { border:1px solid #a88a5c;border-radius:3px;background:#6d2828;color:#fff;cursor:pointer;padding:7px 10px;font:600 .74rem Arial,sans-serif; }
+.intrigue-actions button:hover,.combat-panel button:hover { background:#8d2929; }
+.combat-panel .section-heading > div { display:flex;gap:6px;flex-wrap:wrap; }
+@media (max-width:600px) { .combat-panel .section-heading > div { width:100%; } }
