@@ -155,7 +155,7 @@ export class AsoiafActor extends Actor {
     const result=resolveIntrigueAction({
       diceTotal:roll.total,injuryCount:derived.injuries,difficulty:targetDefense,
       abilityRank:rank,disposition:Number(target.system.intrigueDisposition||4),
-      will:Number(target.system.abilities?.will||2),acceptedFrustration:options.acceptedFrustration||0
+      will:Number(target.system.abilities?.will||2),currentFrustration:Number(target.system.intrigueFrustration||0),acceptedFrustration:options.acceptedFrustration||0
     });
     if(result.composureDamage>0) await target.applyComposureChange(-result.composureDamage);
     if(result.frustrationAccepted>0) await target.acceptIntrigueFrustration(result.frustrationAccepted);
