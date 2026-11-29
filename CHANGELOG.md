@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.3
+- Fix portrait and token image selection in ApplicationV2 Actor sheets by explicitly opening Foundry V14 FilePicker and persisting selected paths.
+- Add independent portrait and Prototype Token image selectors to character, NPC, and noble House sheets.
+- Add explicit image-selection buttons as well as clickable previews.
+- Add regression coverage for image picker handlers and House sheet controls.
+
 ## 0.2.2
 - Add independent character portrait and prototype-token image selectors using Foundry Actor image fields.
 - Add persistent Actor UUID linking between characters/NPCs and existing noble House Actors.
