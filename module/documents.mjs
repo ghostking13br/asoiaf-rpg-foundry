@@ -1,4 +1,4 @@
-import { buildTestPool, resolveTestResult, calculateDerivedStats, calculateCombatDamage, resolveIntrigueAction } from "./rules.mjs";
+import { buildTestPool, resolveTestResult, calculateDerivedStats, calculateCombatDamage, resolveIntrigueAction, calculateExperienceBalance } from "./rules.mjs";
 
 const ABILITY_LABELS = {
   agility:"Agilidade", animalHandling:"Lidar com Animais", athletics:"Atletismo",
@@ -35,7 +35,7 @@ export class AsoiafActor extends Actor {
     const pool=buildTestPool({
       rank,
       bonusDice:specialtyBonus+clamp(options.bonusDice,0,7),
-      penaltyDice:derived.penaltyDice+clamp(options.penaltyDice,0,7)
+      penaltyDice:derived.penaltyDice+((["persuasion","deception"].includes(ability)&&this.system.intrigueActive)?Number(this.system.intrigueFrustration||0):0)+clamp(options.penaltyDice,0,7)
     });
     const roll=await new Roll(pool.formula).evaluate();
     const resolution=resolveTestResult({
@@ -52,6 +52,7 @@ export class AsoiafActor extends Actor {
     const flavor=[
       `<strong>${this.name}</strong> — Teste de ${label}${specialtyText}`,
       `Dados de teste: ${pool.testDice} · Dados de bônus: ${pool.bonusDice} · Dados mantidos: ${pool.keptDice} · Dados de penalidade: ${pool.penaltyDice}`,
+      (["persuasion","deception"].includes(ability)&&this.system.intrigueActive)?`Frustração durante a intriga: ${this.system.intrigueFrustration||0} dado(s) de penalidade`:"",
       `Fórmula rolada: ${pool.formula}`,
       `Modificador final: ${resolution.modifier>=0?"+":""}${resolution.modifier} · Resultado: <strong>${resolution.result}</strong>`,
       outcome
@@ -117,29 +118,61 @@ export class AsoiafActor extends Actor {
     return {roll,...resolution,pool,damage,target};
   }
 
-  async rollIntrigueAction(target,ability="persuasion",impactPerDegree=1) {
-    const allowed=["persuasion","deception","status","cunning","awareness"];
-    if(!allowed.includes(ability)) throw new Error("Habilidade social inválida.");
+  async startIntrigue() {
+    await this.update({"system.intrigueActive":true,"system.intrigueFrustration":0});
+    ui.notifications.info(`Intriga iniciada para ${this.name}. A Frustração será removida ao encerrá-la.`);
+  }
+
+  async endIntrigue() {
+    await this.update({"system.intrigueActive":false,"system.intrigueFrustration":0});
+    ui.notifications.info(`Intriga encerrada para ${this.name}; Frustração removida.`);
+  }
+
+  async acceptIntrigueFrustration(amount=1) {
+    const current=Math.max(0,Number(this.system.intrigueFrustration||0));
+    const next=current+clamp(amount,1,7);
+    await this.update({"system.intrigueActive":true,"system.intrigueFrustration":next});
+    const will=Number(this.system.abilities?.will||2);
+    if(next>will) ui.notifications.warn(`${this.name} excedeu Vontade em Frustração e foi derrotado na intriga.`);
+    return next;
+  }
+
+  async rollIntrigueAction(target,ability="persuasion",options={}) {
+    const allowed=["persuasion","deception"];
+    if(!allowed.includes(ability)) throw new Error("Ação de Influência usa Persuasão ou Enganação.");
     if(!target || typeof target.applyComposureChange!=="function") { ui.notifications.warn("O alvo precisa ser um personagem deste sistema."); return null; }
     if(!target.isOwner&&!game.user.isGM) { ui.notifications.warn("Você não tem permissão para aplicar Compostura a este alvo."); return null; }
     const rank=clamp(foundry.utils.getProperty(this.system,`abilities.${ability}`),1,7);
-    const specialtyList=Array.isArray(this.system.specialtyDetails)?this.system.specialtyDetails:[];
-    const specialty=specialtyList.find(entry=>entry.ability===ability&&String(entry.name).toLowerCase()==="intrigue");
+    const specialties=Array.isArray(this.system.specialtyDetails)?this.system.specialtyDetails:[];
+    const selected=options.specialtyId?specialties.find(entry=>entry.id===options.specialtyId&&entry.ability===ability):null;
+    const specialtyRank=selected?clamp(selected.rank,0,rank):clamp(this.system.specialties?.[ability],0,rank);
     const derived=this.getDerivedStats();
-    const pool=buildTestPool({rank,bonusDice:specialty?clamp(specialty.rank,0,rank):clamp(this.system.specialties?.[ability],0,rank),penaltyDice:derived.penaltyDice});
-    const targetDefense=Number(target.getDerivedStats?.().intrigueDefense??target.system.defense??0);
+    const frustration=this.system.intrigueActive?Math.max(0,Number(this.system.intrigueFrustration||0)):0;
+    const pool=buildTestPool({rank,bonusDice:specialtyRank,penaltyDice:derived.penaltyDice+frustration});
+    const targetDerived=target.getDerivedStats?.()||{};
+    const targetDefense=Number(targetDerived.intrigueDefense??target.system.defense??0);
     const roll=await new Roll(pool.formula).evaluate();
-    const result=resolveIntrigueAction({diceTotal:roll.total,injuryCount:derived.injuries,difficulty:targetDefense,impactPerDegree});
+    const result=resolveIntrigueAction({
+      diceTotal:roll.total,injuryCount:derived.injuries,difficulty:targetDefense,
+      abilityRank:rank,disposition:Number(target.system.intrigueDisposition||4),
+      will:Number(target.system.abilities?.will||2),acceptedFrustration:options.acceptedFrustration||0
+    });
     if(result.composureDamage>0) await target.applyComposureChange(-result.composureDamage);
+    if(result.frustrationAccepted>0) await this.acceptIntrigueFrustration(result.frustrationAccepted);
     const remaining=target.system.composure?.value??"—";
     const flavor=[
-      `<strong>${this.name}</strong> conduz uma ação de intriga contra <strong>${target.name}</strong>.`,
-      `Habilidade: ${ABILITY_LABELS[ability]} · ${pool.formula} · Resultado: <strong>${result.result}</strong> contra Defesa em Intriga ${targetDefense}.`,
-      result.success?`Sucesso: ${result.degrees} grau(s). Impacto configurado: ${result.impactPerDegree} por grau; Compostura perdida: <strong>${result.composureDamage}</strong>.`:"A ação não superou a Defesa em Intriga; nenhum impacto foi aplicado.",
-      `Compostura restante de ${target.name}: <strong>${remaining}</strong>.`
+      `<strong>${this.name}</strong> tenta influenciar <strong>${target.name}</strong> usando ${ABILITY_LABELS[ability]}.`,
+      `Teste: ${pool.formula} · Penalidade por Frustração: ${frustration}D · Resultado: <strong>${result.result}</strong> contra Defesa em Intriga ${targetDefense}.`,
+      result.success?`Influência gerada: ${result.influenceEarned}. Disposição absorve: ${result.dispositionReduction}. Frustração aceita: ${result.frustrationAccepted} (reduz ${result.frustrationReduction}). Perda de Compostura: <strong>${result.composureDamage}</strong>.`:"Falha: nenhuma Influência aplicada.",
+      `Compostura restante de ${target.name}: <strong>${remaining}</strong>.`,
+      result.defeatedByFrustration?`<strong>${this.name} foi derrotado por exceder sua Vontade em Frustração.</strong>`:""
     ].join("<br>");
     await roll.toMessage({speaker:ChatMessage.getSpeaker({actor:this}),flavor,flags:{"asoiaf-rpg-foundry":{intrigue:true,attacker:this.uuid,target:target.uuid,...result}}});
     return {roll,...result,pool,target};
+  }
+
+  getExperienceBalance() {
+    return calculateExperienceBalance(this.system.experience,this.system.experienceSpent);
   }
 
   async spendDestiny(mode="spend") {
