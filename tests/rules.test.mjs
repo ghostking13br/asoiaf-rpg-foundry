@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { buildTestPool, resolveTestResult, calculateDerivedStats, ABILITY_KEYS } from "../module/rules.mjs";
 
 test("SIFRP ability list contains 19 abilities",()=>assert.equal(ABILITY_KEYS.length,19));
@@ -41,4 +42,12 @@ test("equipped armor and shield modify combat statistics",()=>{
   assert.equal(stats.combatDefense,10);
   assert.equal(stats.armorRating,5);
   assert.equal(stats.move,3);
+});
+
+
+test("specialty ArrayField receives a fresh DataField schema instance",()=>{
+  const source = readFileSync(new URL("../module/data/models.mjs", import.meta.url), "utf8");
+  assert.match(source, /const specialtyEntrySchema = \(\) => new SchemaField\(/);
+  assert.match(source, /new ArrayField\(specialtyEntrySchema\(\)\)/);
+  assert.doesNotMatch(source, /const specialtyEntry = new SchemaField\(/);
 });

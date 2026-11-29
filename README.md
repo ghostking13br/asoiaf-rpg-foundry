@@ -4,6 +4,10 @@ Sistema comunitário independente para campanhas de intriga política, casas nob
 
 > **Propriedade intelectual:** projeto não oficial, sem afiliação ou endosso da Green Ronin Publishing, de George R. R. Martin ou de outros detentores de direitos. O repositório contém código e textos de interface originais. Não distribui digitalizações, ilustrações, tabelas, descrições extensas, personagens prontos ou texto dos livros. O usuário deve possuir e consultar sua própria edição para regras completas e opções de personagem.
 
+## Versão 0.2.1 — correção de inicialização
+
+Corrige a falha de inicialização no Foundry V14 causada pelo reaproveitamento de uma instância `DataField` já vinculada a outro campo. O campo de especialidades agora cria uma nova instância `SchemaField` para cada definição de schema. A versão mantém os dados existentes e não exige recriar mundos ou personagens.
+
 ## Versão 0.2.0 — base de personagem e regras essenciais
 
 A versão 0.2.0 amplia o protótipo inicial sem substituir os tipos de documentos existentes. Ela adiciona:

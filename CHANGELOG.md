@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+- Fix Foundry V14 startup failure caused by reusing a parented DataField instance in the specialty ArrayField schema.
+- Create a fresh specialty entry SchemaField whenever CharacterData defines its schema.
+- Add a regression test to prevent reintroducing shared DataField instances.
+
+
 ## 0.2.0
 - Expand the character model to the 19 abilities used by SIFRP/Chronicle.
 - Add multiple named specialties per ability while preserving legacy specialty bonus fields from 0.1.x.

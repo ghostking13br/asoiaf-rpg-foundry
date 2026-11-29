@@ -9,7 +9,9 @@ const houseStatField = (initial = 20) => new NumberField({ required: true, integ
 const ABILITY_KEYS = ["agility","animalHandling","athletics","awareness","cunning","deception","endurance","fighting","healing","knowledge","language","marksmanship","persuasion","status","stealth","survival","thievery","warfare","will"];
 const abilitySchema = () => Object.fromEntries(ABILITY_KEYS.map(key => [key, statField(2)]));
 const legacySpecialtySchema = () => Object.fromEntries(ABILITY_KEYS.map(key => [key, rankField(0)]));
-const specialtyEntry = new SchemaField({
+// DataField instances are parented by Foundry when schemas are assembled.
+// Always return a fresh SchemaField for each ArrayField/model schema.
+const specialtyEntrySchema = () => new SchemaField({
   id: new StringField({ required: true, initial: "" }),
   ability: new StringField({ required: true, initial: "athletics" }),
   name: new StringField({ required: true, blank: false, initial: "Nova especialidade" }),
@@ -25,7 +27,7 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       abilities: new SchemaField(abilitySchema()),
       // Preserved for characters created in v0.1.x. New specialties use specialtyDetails.
       specialties: new SchemaField(legacySpecialtySchema()),
-      specialtyDetails: new ArrayField(specialtyEntry),
+      specialtyDetails: new ArrayField(specialtyEntrySchema()),
       health: new SchemaField({
         value: new NumberField({ integer: true, min: 0, initial: 9 }),
         max: new NumberField({ integer: true, min: 1, initial: 9 })
