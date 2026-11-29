@@ -141,6 +141,16 @@ export class AsoiafActorSheet extends HandlebarsActorSheet {
           update = {"system.houseUuid": field.value, "system.house": linkedHouse?.name || ""};
         }
         else if(field.name==="name") update={name:field.value};
+        else if(field.name==="system.health.max") {
+          const max=Math.max(1,Number(field.value)||1);
+          const current=Math.min(Number(this.actor.system.health?.value||0),max);
+          update={"system.health.max":max,"system.health.value":current};
+        }
+        else if(field.name==="system.composure.max") {
+          const max=Math.max(1,Number(field.value)||1);
+          const current=Math.min(Number(this.actor.system.composure?.value||0),max);
+          update={"system.composure.max":max,"system.composure.value":current};
+        }
         else if(field.name?.startsWith("system.")) {
           let value=field.type==="checkbox"?field.checked:field.value;
           if(field.type==="number") value=Number(value);
