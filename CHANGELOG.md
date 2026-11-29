@@ -1,3 +1,20 @@
+## [0.5.0] - 2026-11-29
+
+### Added
+- Intrigue state tracking: active scene, defender disposition, and accumulated Frustration.
+- Influence resolution based on ability rank × degrees of success, reduced by disposition and accepted Frustration.
+- Frustration penalty dice on Persuasion and Deception tests while an intrigue is active; Frustration clears when the scene is ended.
+- Defeat warning when Frustration exceeds Will.
+- XP earned/spent/available tracking and a post-combat Health recovery control that leaves Injuries and Wounds untouched.
+- Expanded sheet guidance clarifying modifiers, penalties, ranks, Composure, and Frustration.
+
+### Changed
+- Replaced the generic configurable Composure-per-degree intrigue shortcut with a basic rules-based Influence/Disposition/Frustration flow.
+- Clarified that full turn/action economy, movement, range, injury/wound recovery, techniques and full intrigue exchanges remain manual or future work.
+
+### Compatibility
+- Foundry VTT 14; verified target remains 14.371.
+
 # Changelog
 
 ## 0.4.0
