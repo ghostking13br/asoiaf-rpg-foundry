@@ -72,8 +72,8 @@
     <section class="resource-grid character-resources">
       <label class="resource"><span>Saúde atual / máximo</span><div class="inline-inputs"><input type="number" min="0" name="system.health.value" value="{{system.health.value}}" title="Saúde atual"><b>/</b><input type="number" min="1" name="system.health.max" value="{{system.health.max}}" title="Saúde máxima configurável"></div><small class="muted">Referência por Resistência: {{healthDerivedMax}}</small></label>
       <label class="resource"><span>Compostura atual / máximo</span><div class="inline-inputs"><input type="number" min="0" name="system.composure.value" value="{{system.composure.value}}" title="Compostura atual"><b>/</b><input type="number" min="1" name="system.composure.max" value="{{system.composure.max}}" title="Compostura máxima configurável"></div><small class="muted">Referência por Vontade: {{composureDerivedMax}}</small></label>
-      <label class="resource"><span>Defesa em combate</span><strong>{{derived.combatDefense}}</strong></label>
-      <label class="resource"><span>Defesa em intriga</span><strong>{{derived.intrigueDefense}}</strong></label>
+      <label class="resource"><span>Defesa em combate</span><strong>{{derived.combatDefense}}</strong><small>Base {{derived.combatDefenseBase}} · Ajuste manual</small><input type="number" name="system.combatDefenseModifier" value="{{system.combatDefenseModifier}}" step="1"></label>
+      <label class="resource"><span>Defesa em intriga</span><strong>{{derived.intrigueDefense}}</strong><small>Base {{derived.intrigueDefenseBase}} · Ajuste manual</small><input type="number" name="system.intrigueDefenseModifier" value="{{system.intrigueDefenseModifier}}" step="1"></label>
       <label class="resource"><span>Pontos de Destino</span><strong>{{system.destiny}}</strong></label>
       <label class="resource"><span>Experiência</span><input type="number" min="0" name="system.experience" value="{{system.experience}}"></label>
     </section>
@@ -120,6 +120,18 @@
       </div>
     </details>
 
+
+    <section class="panel intrigue-panel">
+      <div class="section-heading"><h2>Intriga</h2><small>Selecione um token como alvo no canvas</small></div>
+      <p class="muted">A ação testa uma habilidade social contra a Defesa em Intriga do alvo. O impacto por grau é configurável pela mesa nesta versão; não representa uma fórmula oficial automática.</p>
+      <label>Impacto de Compostura por grau de sucesso<input type="number" min="0" max="20" step="1" name="intrigueImpactPerDegree" value="1"></label>
+      <div class="intrigue-actions">
+        <button type="button" data-intrigue-action="persuasion">Pressionar (Persuasão)</button>
+        <button type="button" data-intrigue-action="deception">Enganar (Enganação)</button>
+        <button type="button" data-intrigue-action="status">Invocar Status</button>
+        <button type="button" data-intrigue-action="cunning">Manobra (Astúcia)</button>
+      </div>
+    </section>
 
     <section class="panel combat-panel">
       <div class="section-heading"><h2>Combate</h2><button type="button" data-combat-initiative>Rolar iniciativa</button></div>

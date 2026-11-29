@@ -13,7 +13,11 @@
     "IntrigueDefense": "Intrigue Defense",
     "CombatDefense": "Combat Defense",
     "Injuries": "Injuries",
-    "Wounds": "Wounds"
+    "Wounds": "Wounds",
+    "Intrigue": "Intrigue",
+    "IntrigueAction": "Intrigue action",
+    "CombatDefenseModifier": "Manual Combat Defense adjustment",
+    "IntrigueDefenseModifier": "Manual Intrigue Defense adjustment"
   },
   "TYPES": {
     "Actor": {

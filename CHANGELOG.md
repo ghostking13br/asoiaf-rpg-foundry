@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0
+- Add editable manual modifiers for Combat Defense and Intrigue Defense while preserving calculated base values.
+- Add a first structured intrigue action workflow: social ability test against target Intrigue Defense, degrees of success, configurable Composure impact per degree, and automatic Composure updates.
+- Add character-sheet controls for Persuasion, Deception, Status, and Cunning intrigue actions against a selected canvas target.
+- Add regression tests for defense modifiers and intrigue resolution.
+- Intrigue impact per degree is a table-configurable automation aid, not a hard-coded claim about every edition's official damage rules; full intrigue exchanges, influence, techniques, disposition, and maneuver economy remain future work.
+
 ## 0.3.0
 - Add Agility-based initiative rolls with Quickness/Rapidez specialty and write results to the matching active Foundry combatant.
 - Add targeted weapon attacks using Fighting or Marksmanship, weapon specialty, training requirement penalty dice, injuries, and wound penalty dice.

@@ -1,5 +1,15 @@
 # A Song of Ice and Fire RPG — Foundry VTT Community System
 
+## Versão 0.4.0 — fundação de intrigas
+
+- Defesa em Combate e Defesa em Intriga continuam calculadas pelas características e equipamentos; agora cada uma possui ajuste manual independente, positivo ou negativo, sem apagar o valor-base calculado.
+- A ficha exibe o valor-base, o ajuste manual e o total final das duas defesas.
+- Ações de intriga podem ser realizadas contra um token selecionado no canvas usando Persuasão, Enganação, Status ou Astúcia.
+- O teste compara o resultado à Defesa em Intriga do alvo, calcula graus de sucesso e pode aplicar perda de Compostura automaticamente.
+- O impacto de Compostura por grau é configurável pela mesa. É uma opção de automação ajustável, não uma fórmula oficial universal: consulte a edição usada pela campanha para definir o valor e as consequências.
+- A versão ainda não automatiza trocas completas de intriga, disposição, influência, técnicas, objetivos, manobras e economia de ações.
+
+
 Sistema comunitário independente para campanhas de intriga política, casas nobres e aventuras medievais inspiradas em *A Song of Ice and Fire*. Desenvolvido para Foundry VTT **V14** (compatibilidade alvo: Build 371), com interface principal em português brasileiro.
 
 > **Propriedade intelectual:** projeto não oficial, sem afiliação ou endosso da Green Ronin Publishing, de George R. R. Martin ou de outros detentores de direitos. O repositório contém código e textos de interface originais. Não distribui digitalizações, ilustrações, tabelas, descrições extensas, personagens prontos ou texto dos livros. O usuário deve possuir e consultar sua própria edição para regras completas e opções de personagem.

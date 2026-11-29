@@ -1,4 +1,4 @@
-import { buildTestPool, resolveTestResult, calculateDerivedStats, calculateCombatDamage } from "./rules.mjs";
+import { buildTestPool, resolveTestResult, calculateDerivedStats, calculateCombatDamage, resolveIntrigueAction } from "./rules.mjs";
 
 const ABILITY_LABELS = {
   agility:"Agilidade", animalHandling:"Lidar com Animais", athletics:"Atletismo",
@@ -18,7 +18,9 @@ export class AsoiafActor extends Actor {
     return calculateDerivedStats({
       abilities:this.system.abilities||{},
       specialties:Array.isArray(this.system.specialtyDetails)?this.system.specialtyDetails:[],
-      armorItems, weapons, injuries, wounds
+      armorItems, weapons, injuries, wounds,
+      combatDefenseModifier:this.system.combatDefenseModifier,
+      intrigueDefenseModifier:this.system.intrigueDefenseModifier
     });
   }
 
@@ -113,6 +115,31 @@ export class AsoiafActor extends Actor {
     ].join("<br>");
     await roll.toMessage({speaker:ChatMessage.getSpeaker({actor:this}),flavor,flags:{"asoiaf-rpg-foundry":{combat:true,attacker:this.uuid,target:target.uuid,weapon:weapon.id,...resolution,...damage}}});
     return {roll,...resolution,pool,damage,target};
+  }
+
+  async rollIntrigueAction(target,ability="persuasion",impactPerDegree=1) {
+    const allowed=["persuasion","deception","status","cunning","awareness"];
+    if(!allowed.includes(ability)) throw new Error("Habilidade social inválida.");
+    if(!target || typeof target.applyComposureChange!=="function") { ui.notifications.warn("O alvo precisa ser um personagem deste sistema."); return null; }
+    if(!target.isOwner&&!game.user.isGM) { ui.notifications.warn("Você não tem permissão para aplicar Compostura a este alvo."); return null; }
+    const rank=clamp(foundry.utils.getProperty(this.system,`abilities.${ability}`),1,7);
+    const specialtyList=Array.isArray(this.system.specialtyDetails)?this.system.specialtyDetails:[];
+    const specialty=specialtyList.find(entry=>entry.ability===ability&&String(entry.name).toLowerCase()==="intrigue");
+    const derived=this.getDerivedStats();
+    const pool=buildTestPool({rank,bonusDice:specialty?clamp(specialty.rank,0,rank):clamp(this.system.specialties?.[ability],0,rank),penaltyDice:derived.penaltyDice});
+    const targetDefense=Number(target.getDerivedStats?.().intrigueDefense??target.system.defense??0);
+    const roll=await new Roll(pool.formula).evaluate();
+    const result=resolveIntrigueAction({diceTotal:roll.total,injuryCount:derived.injuries,difficulty:targetDefense,impactPerDegree});
+    if(result.composureDamage>0) await target.applyComposureChange(-result.composureDamage);
+    const remaining=target.system.composure?.value??"—";
+    const flavor=[
+      `<strong>${this.name}</strong> conduz uma ação de intriga contra <strong>${target.name}</strong>.`,
+      `Habilidade: ${ABILITY_LABELS[ability]} · ${pool.formula} · Resultado: <strong>${result.result}</strong> contra Defesa em Intriga ${targetDefense}.`,
+      result.success?`Sucesso: ${result.degrees} grau(s). Impacto configurado: ${result.impactPerDegree} por grau; Compostura perdida: <strong>${result.composureDamage}</strong>.`:"A ação não superou a Defesa em Intriga; nenhum impacto foi aplicado.",
+      `Compostura restante de ${target.name}: <strong>${remaining}</strong>.`
+    ].join("<br>");
+    await roll.toMessage({speaker:ChatMessage.getSpeaker({actor:this}),flavor,flags:{"asoiaf-rpg-foundry":{intrigue:true,attacker:this.uuid,target:target.uuid,...result}}});
+    return {roll,...result,pool,target};
   }
 
   async spendDestiny(mode="spend") {

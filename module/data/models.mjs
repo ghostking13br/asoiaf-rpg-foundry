@@ -37,6 +37,8 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
         max: new NumberField({ integer: true, min: 1, initial: 6 })
       }),
       defense: new NumberField({ integer: true, min: 0, initial: 8 }),
+      combatDefenseModifier: new NumberField({ integer: true, initial: 0 }),
+      intrigueDefenseModifier: new NumberField({ integer: true, initial: 0 }),
       destiny: new NumberField({ integer: true, min: 0, initial: 3 }),
       destinySpent: new NumberField({ integer: true, min: 0, initial: 0 }),
       destinyBurned: new NumberField({ integer: true, min: 0, initial: 0 }),
