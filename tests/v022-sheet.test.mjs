@@ -13,10 +13,13 @@ test("character model keeps a persistent House UUID and editable resource maxima
 
 test("character portrait and prototype token use independent Foundry image fields", async () => {
   const template = await read("../templates/actor-sheet.hbs");
-  assert.match(template, /data-edit="img"/);
+  assert.match(template, /data-select-image="img"/);
   assert.match(template, /data-edit="prototypeToken\.texture\.src"/);
   assert.match(template, /Retrato da ficha/);
   assert.match(template, /Imagem do token/);
+  const sheet = await read("../module/sheets.mjs");
+  assert.match(sheet, /new FilePicker\\(/);
+  assert.match(sheet, /callback:async path=>/);
 });
 
 test("character sheet offers House Actor selection by UUID", async () => {
@@ -43,3 +46,5 @@ test("roll chat cards explain retained dice and evaluated formula", async () => 
   assert.match(documents, /Fórmula rolada: \$\{pool\.formula\}/);
   assert.match(template, /Como ler a rolagem/);
 });
+
+test("house sheets expose independent portrait and token selectors", async () => { const template = await read("../templates/actor-sheet.hbs"); assert.match(template, /data-select-image="img"/); assert.match(template, /data-select-image="prototypeToken\\.texture\\.src"/); });
