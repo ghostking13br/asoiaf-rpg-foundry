@@ -83,15 +83,15 @@ export class AsoiafActor extends Actor {
   }
 
   async applyHealthChange(amount) {
-    const current=Number(this.system.health.value||0),max=this.getDerivedStats().healthMax;
+    const current=Number(this.system.health.value||0),max=Math.max(1,Number(this.system.health.max||this.getDerivedStats().healthMax));
     const next=clamp(current+Number(amount),0,max);
-    await this.update({"system.health.value":next,"system.health.max":max});
+    await this.update({"system.health.value":next});
     return next;
   }
   async applyComposureChange(amount) {
-    const current=Number(this.system.composure.value||0),max=this.getDerivedStats().composureMax;
+    const current=Number(this.system.composure.value||0),max=Math.max(1,Number(this.system.composure.max||this.getDerivedStats().composureMax));
     const next=clamp(current+Number(amount),0,max);
-    await this.update({"system.composure.value":next,"system.composure.max":max});
+    await this.update({"system.composure.value":next});
     return next;
   }
 }
