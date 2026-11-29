@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buildTestPool, resolveTestResult, calculateDerivedStats, ABILITY_KEYS } from "../module/rules.mjs";
+import { buildTestPool, resolveTestResult, calculateDerivedStats, calculateCombatDamage, ABILITY_KEYS } from "../module/rules.mjs";
 
 test("SIFRP ability list contains 19 abilities",()=>assert.equal(ABILITY_KEYS.length,19));
 test("bonus dice are rolled and lowest dice are dropped",()=>{
@@ -51,3 +51,12 @@ test("specialty ArrayField receives a fresh DataField schema instance",()=>{
   assert.match(source, /new ArrayField\(specialtyEntrySchema\(\)\)/);
   assert.doesNotMatch(source, /const specialtyEntry = new SchemaField\(/);
 });
+
+test("combat damage multiplies weapon base by degrees and subtracts armor",()=>{
+  assert.deepEqual(calculateCombatDamage({damageRank:4,damageModifier:1,degrees:3,armorRating:4}),{baseDamage:5,degrees:3,rawDamage:15,armorRating:4,armorIgnored:0,effectiveArmor:4,damage:11});
+});
+test("piercing ignores armor up to its rating",()=>{
+  const result=calculateCombatDamage({damageRank:3,degrees:2,armorRating:5,piercing:2});
+  assert.equal(result.effectiveArmor,3); assert.equal(result.damage,3);
+});
+test("combat damage cannot become negative",()=>assert.equal(calculateCombatDamage({damageRank:1,degrees:1,armorRating:8}).damage,0));
