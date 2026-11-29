@@ -43,6 +43,11 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       destinySpent: new NumberField({ integer: true, min: 0, initial: 0 }),
       destinyBurned: new NumberField({ integer: true, min: 0, initial: 0 }),
       experience: new NumberField({ integer: true, min: 0, initial: 0 }),
+      experienceSpent: new NumberField({ integer: true, min: 0, initial: 0 }),
+      destinyInvested: new NumberField({ integer: true, min: 0, initial: 0 }),
+      intrigueFrustration: new NumberField({ integer: true, min: 0, initial: 0 }),
+      intrigueDisposition: new NumberField({ integer: true, min: 1, max: 7, initial: 4 }),
+      intrigueActive: new BooleanField({ initial: false }),
       notes: textField()
     };
   }
