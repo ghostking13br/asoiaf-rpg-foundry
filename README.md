@@ -1,5 +1,16 @@
 # A Song of Ice and Fire RPG — Foundry VTT Community System
 
+## Versão 0.5.0 — Intriga, desenvolvimento e ficha
+
+- Intriga: registrar início/fim da cena, Frustração acumulada e Disposição do defensor.
+- Influência: Persuasão ou Enganação bem-sucedida gera Influência igual à graduação da habilidade multiplicada pelos graus de sucesso; a Disposição reduz esse total e o restante reduz Compostura.
+- Frustração: cada ponto aceito reduz a Influência recebida em valor igual à Vontade do defensor e impõe −1 dado em testes de Persuasão e Enganação durante a intriga. Exceder Vontade causa derrota. Encerrar a intriga remove a Frustração.
+- Desenvolvimento: XP total, gasto e disponível são exibidos separadamente. O sistema registra o saldo, mas ainda não compra automaticamente avanços de habilidades/especialidades.
+- Combate: botão para remover dano temporário de Saúde após o combate; Injúrias e Feridas permanecem registradas. A iniciativa e ataques básicos continuam disponíveis.
+- Ficha: explicações sobre modificador, penalidade e graduação, além de controles separados para intriga, combate e desenvolvimento.
+
+**Limitações conhecidas da 0.5.0:** ainda não há gerenciamento automático de rodadas/turnos e ações, movimento por grade, validação de alcance/linha de visão, técnicas completas de intriga, disposição por circunstância, resolução de objetivos, compra de avanços por XP, recuperação de Injúrias/Feridas ou aplicação automática de qualidades de armas/armaduras. O Narrador continua responsável por esses pontos. A automação de Influência é uma base de intriga, não substitui todas as etapas da edição utilizada.
+
 ## Versão 0.4.0 — fundação de intrigas
 
 - Defesa em Combate e Defesa em Intriga continuam calculadas pelas características e equipamentos; agora cada uma possui ajuste manual independente, positivo ou negativo, sem apagar o valor-base calculado.
