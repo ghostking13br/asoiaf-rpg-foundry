@@ -50,6 +50,7 @@ export class AsoiafActorSheet extends HandlebarsActorSheet {
     context.items = actor.items.contents;
     context.inventoryItems = actor.items.filter(item=>["weapon","armor","equipment"].includes(item.type));
     context.weapons = actor.items.filter(item=>item.type==="weapon");
+    context.equippedWeapons = actor.items.filter(item=>item.type==="weapon"&&item.system.equipped);
     context.armorItems = actor.items.filter(item=>item.type==="armor");
     context.equipment = actor.items.filter(item=>item.type==="equipment");
     context.qualities = actor.items.filter(item=>item.type==="quality");
@@ -94,12 +95,18 @@ export class AsoiafActorSheet extends HandlebarsActorSheet {
         }
         return;
       }
-      const button=event.target.closest("[data-roll-ability],[data-delete-item],[data-create-item],[data-add-specialty],[data-delete-specialty],[data-destiny-action],[data-open-item]");
+      const button=event.target.closest("[data-combat-initiative],[data-combat-attack],[data-roll-ability],[data-delete-item],[data-create-item],[data-add-specialty],[data-delete-specialty],[data-destiny-action],[data-open-item]");
       if(!button || !this.element.contains(button) || button.disabled || button.dataset.busy==="true") return;
       event.preventDefault();
       button.dataset.busy="true"; button.disabled=true;
       try {
-        if(button.hasAttribute("data-open-item")) {
+        if(button.hasAttribute("data-combat-initiative")) {
+          await this.actor.rollCombatInitiative();
+        } else if(button.hasAttribute("data-combat-attack")) {
+          const targetToken=[...game.user.targets][0];
+          if(!targetToken?.actor) { ui.notifications.warn("Selecione um alvo no canvas do Foundry antes de atacar."); return; }
+          await this.actor.rollCombatAttack(targetToken.actor,button.dataset.combatAttack);
+        } else if(button.hasAttribute("data-open-item")) {
           const item=this.actor.items.get(button.dataset.openItem);
           if(item) item.sheet.render(true);
         } else if(button.hasAttribute("data-roll-ability")) {
