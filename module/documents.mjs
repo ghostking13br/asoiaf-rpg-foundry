@@ -18,7 +18,9 @@ export class AsoiafActor extends Actor {
     return calculateDerivedStats({
       abilities:this.system.abilities||{},
       specialties:Array.isArray(this.system.specialtyDetails)?this.system.specialtyDetails:[],
-      armorItems, weapons, injuries, wounds
+      armorItems, weapons, injuries, wounds,
+      combatDefenseModifier:this.system.combatDefenseModifier,
+      intrigueDefenseModifier:this.system.intrigueDefenseModifier
     });
   }
 
@@ -120,7 +122,7 @@ export class AsoiafActor extends Actor {
     if(!allowed.includes(ability)) throw new Error("Habilidade social inválida.");
     if(!target || typeof target.applyComposureChange!=="function") { ui.notifications.warn("O alvo precisa ser um personagem deste sistema."); return null; }
     if(!target.isOwner&&!game.user.isGM) { ui.notifications.warn("Você não tem permissão para aplicar Compostura a este alvo."); return null; }
-    const rank=clamp(foundry.utils.getProperty(this.system,`system.abilities.${ability}`),1,7);
+    const rank=clamp(foundry.utils.getProperty(this.system,`abilities.${ability}`),1,7);
     const specialtyList=Array.isArray(this.system.specialtyDetails)?this.system.specialtyDetails:[];
     const specialty=specialtyList.find(entry=>entry.ability===ability&&String(entry.name).toLowerCase()==="intrigue");
     const derived=this.getDerivedStats();
