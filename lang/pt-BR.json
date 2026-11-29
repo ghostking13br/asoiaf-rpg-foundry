@@ -13,7 +13,11 @@
     "IntrigueDefense": "Defesa em intriga",
     "CombatDefense": "Defesa em combate",
     "Injuries": "Injúrias",
-    "Wounds": "Feridas graves"
+    "Wounds": "Feridas graves",
+    "Intrigue": "Intriga",
+    "IntrigueAction": "Ação de intriga",
+    "CombatDefenseModifier": "Ajuste manual da Defesa em Combate",
+    "IntrigueDefenseModifier": "Ajuste manual da Defesa em Intriga"
   },
   "TYPES": {
     "Actor": {
