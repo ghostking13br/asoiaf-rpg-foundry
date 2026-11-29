@@ -168,7 +168,10 @@
             <div class="inventory-row">
               <img src="{{item.img}}">
               <span>{{item.name}}</span>
-              <small>{{item.type}} · x{{item.system.quantity}}</small>
+              <small>
+                {{#if (eq item.type "weapon")}}Arma · {{item.system.damage}}{{else if (eq item.type "armor")}}Armadura · proteção {{item.system.armorRating}}{{else}}Equipamento{{/if}}
+                · x{{item.system.quantity}} · {{#if item.system.equipped}}Equipado{{else}}Guardado{{/if}}
+              </small>
               <button type="button" data-open-item="{{item.id}}" title="Abrir item">Editar</button>
               <button type="button" data-delete-item="{{item.id}}" title="Excluir item">×</button>
             </div>
