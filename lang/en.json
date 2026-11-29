@@ -30,5 +30,8 @@
       "injury": "Injury",
       "wound": "Wound"
     }
-  }
+  },
+  "ASOIAF.Combat": "Combat",
+  "ASOIAF.RollInitiative": "Roll initiative",
+  "ASOIAF.AttackTarget": "Attack target"
 }

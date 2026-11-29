@@ -30,5 +30,8 @@
       "injury": "Injúria",
       "wound": "Ferida grave"
     }
-  }
+  },
+  "ASOIAF.Combat": "Combate",
+  "ASOIAF.RollInitiative": "Rolar iniciativa",
+  "ASOIAF.AttackTarget": "Atacar alvo"
 }

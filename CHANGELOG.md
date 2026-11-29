@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0
+- Add Agility-based initiative rolls with Quickness/Rapidez specialty and write results to the matching active Foundry combatant.
+- Add targeted weapon attacks using Fighting or Marksmanship, weapon specialty, training requirement penalty dice, injuries, and wound penalty dice.
+- Resolve damage as weapon base damage multiplied by degrees of success, reduced by target Armor Rating; support numeric Piercing values in weapon qualities.
+- Apply remaining damage to target Health and publish a detailed chat card.
+- Add combat controls to character/NPC sheets and unit tests for damage calculations.
+- Turn economy, movement, range validation, tie-breaking, injury/wound mitigation, and special weapon qualities remain manual or planned.
+
+
 ## 0.2.3
 - Fix portrait and token image selection in ApplicationV2 Actor sheets by explicitly opening Foundry V14 FilePicker and persisting selected paths.
 - Add independent portrait and Prototype Token image selectors to character, NPC, and noble House sheets.
