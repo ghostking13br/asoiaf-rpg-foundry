@@ -80,8 +80,33 @@ export function calculateCombatDamage({damageRank=0,damageModifier=0,degrees=0,a
 
 
 /** Resolve a social/intrigue test against the target's Intrigue Defense. */
-export function resolveIntrigueAction({diceTotal=0,modifier=0,injuryCount=0,difficulty=0,impactPerDegree=1}={}) {
+/** Influence and Frustration are separate from Composure loss. */
+export function resolveIntrigueAction({diceTotal=0,modifier=0,injuryCount=0,penaltyDice=0,difficulty=0,abilityRank=1,disposition=0,will=1,acceptedFrustration=0}={}) {
   const test=resolveTestResult({diceTotal,modifier,injuryCount,difficulty});
-  const impact=Math.max(0,Number(impactPerDegree)||0);
-  return {...test,impactPerDegree:impact,composureDamage:test.success?test.degrees*impact:0};
+  const frustration=Math.max(0,Math.floor(Number(acceptedFrustration)||0));
+  const influenceEarned=test.success?Math.max(0,Number(abilityRank)||0)*test.degrees:0;
+  const dispositionReduction=Math.max(0,Number(disposition)||0);
+  const frustrationReduction=frustration*Math.max(0,Number(will)||0);
+  const influenceAfterDefense=Math.max(0,influenceEarned-dispositionReduction-frustrationReduction);
+  return {
+    ...test,
+    influenceEarned,
+    dispositionReduction,
+    frustrationAccepted:frustration,
+    frustrationReduction,
+    influenceAfterDefense,
+    composureDamage:influenceAfterDefense,
+    frustrationPenaltyDice:frustration,
+    defeatedByFrustration:frustration>Math.max(0,Number(will)||0)
+  };
+}
+
+export function calculateCombatTurnActions({major=1,minor=1,free=0}={}) {
+  return {major:Math.max(0,Math.floor(Number(major)||0)),minor:Math.max(0,Math.floor(Number(minor)||0)),free:Math.max(0,Math.floor(Number(free)||0))};
+}
+
+export function calculateExperienceBalance(total=0,spent=0) {
+  const earned=Math.max(0,Math.floor(Number(total)||0));
+  const used=Math.max(0,Math.floor(Number(spent)||0));
+  return {total:earned,spent:used,available:Math.max(0,earned-used),overSpent:used>earned};
 }
