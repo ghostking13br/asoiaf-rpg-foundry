@@ -75,4 +75,3 @@ test("character, NPC, and specialty array schemas can be defined independently",
   assertFieldsAreFresh(new MockSchemaField(character));
   assertFieldsAreFresh(new MockSchemaField(npc));
 });
-
