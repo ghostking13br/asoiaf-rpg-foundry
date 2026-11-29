@@ -49,7 +49,8 @@ export class AsoiafActor extends Actor {
     const outcome=resolution.difficulty===null?"Teste livre":`Dificuldade ${resolution.difficulty}: ${resolution.success?`sucesso (${resolution.degrees} grau(s))`:"falha"}`;
     const flavor=[
       `<strong>${this.name}</strong> — Teste de ${label}${specialtyText}`,
-      `Dados de teste: ${pool.testDice} · Dados de bônus: ${pool.bonusDice} · Dados de penalidade: ${pool.penaltyDice}`,
+      `Dados de teste: ${pool.testDice} · Dados de bônus: ${pool.bonusDice} · Dados mantidos: ${pool.keptDice} · Dados de penalidade: ${pool.penaltyDice}`,
+      `Fórmula rolada: ${pool.formula}`,
       `Modificador final: ${resolution.modifier>=0?"+":""}${resolution.modifier} · Resultado: <strong>${resolution.result}</strong>`,
       outcome
     ].join("<br>");
@@ -83,15 +84,15 @@ export class AsoiafActor extends Actor {
   }
 
   async applyHealthChange(amount) {
-    const current=Number(this.system.health.value||0),max=this.getDerivedStats().healthMax;
+    const current=Number(this.system.health.value||0),max=Math.max(1,Number(this.system.health.max||this.getDerivedStats().healthMax));
     const next=clamp(current+Number(amount),0,max);
-    await this.update({"system.health.value":next,"system.health.max":max});
+    await this.update({"system.health.value":next});
     return next;
   }
   async applyComposureChange(amount) {
-    const current=Number(this.system.composure.value||0),max=this.getDerivedStats().composureMax;
+    const current=Number(this.system.composure.value||0),max=Math.max(1,Number(this.system.composure.max||this.getDerivedStats().composureMax));
     const next=clamp(current+Number(amount),0,max);
-    await this.update({"system.composure.value":next,"system.composure.max":max});
+    await this.update({"system.composure.value":next});
     return next;
   }
 }

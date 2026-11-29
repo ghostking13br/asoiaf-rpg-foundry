@@ -1,6 +1,17 @@
 <form class="asoiaf-sheet" autocomplete="off">
   <header class="asoiaf-header">
-    <img class="profile" src="{{actor.img}}" data-edit="img" title="Retrato ou brasão" />
+    <div class="portrait-pair">
+      <div class="portrait-control">
+        <img class="profile" src="{{actor.img}}" data-edit="img" title="Selecionar retrato da ficha" />
+        <small>Retrato da ficha</small>
+      </div>
+      {{#unless isHouse}}
+        <div class="portrait-control">
+          <img class="profile token-profile" src="{{tokenImage}}" data-edit="prototypeToken.texture.src" title="Selecionar imagem do token" />
+          <small>Imagem do token</small>
+        </div>
+      {{/unless}}
+    </div>
     <div class="identity">
       <input class="actor-name" name="name" type="text" value="{{actor.name}}" placeholder="Nome" />
       {{#if isHouse}}
@@ -9,7 +20,15 @@
       {{else}}
         <p class="eyebrow">{{#if (eq actor.type "npc")}}Personagem não jogador{{else}}Personagem jogador{{/if}}</p>
         <div class="identity-grid">
-          <label>Casa<input name="system.house" value="{{system.house}}" /></label>
+          <label>Casa vinculada
+            <select name="system.houseUuid" data-house-link>
+              <option value="">Sem Casa vinculada</option>
+              {{#each houseOptions as |house|}}
+                <option value="{{house.uuid}}" {{#if house.selected}}selected{{/if}}>{{house.name}}</option>
+              {{/each}}
+            </select>
+          </label>
+          <label>Casa (referência antiga)<input name="system.house" value="{{system.house}}" placeholder="Texto livre legado" /></label>
           <label>Título<input name="system.title" value="{{system.title}}" /></label>
           <label>Conceito<input name="system.concept" value="{{system.concept}}" /></label>
           <label>Idade<input name="system.age" type="number" min="0" value="{{system.age}}" /></label>
@@ -51,8 +70,8 @@
     </section>
   {{else}}
     <section class="resource-grid character-resources">
-      <label class="resource"><span>Saúde</span><div class="inline-inputs"><input type="number" min="0" name="system.health.value" value="{{system.health.value}}"><b>/ {{derived.healthMax}}</b></div></label>
-      <label class="resource"><span>Compostura</span><div class="inline-inputs"><input type="number" min="0" name="system.composure.value" value="{{system.composure.value}}"><b>/ {{derived.composureMax}}</b></div></label>
+      <label class="resource"><span>Saúde atual / máximo</span><div class="inline-inputs"><input type="number" min="0" name="system.health.value" value="{{system.health.value}}" title="Saúde atual"><b>/</b><input type="number" min="1" name="system.health.max" value="{{system.health.max}}" title="Saúde máxima configurável"></div><small class="muted">Referência por Resistência: {{healthDerivedMax}}</small></label>
+      <label class="resource"><span>Compostura atual / máximo</span><div class="inline-inputs"><input type="number" min="0" name="system.composure.value" value="{{system.composure.value}}" title="Compostura atual"><b>/</b><input type="number" min="1" name="system.composure.max" value="{{system.composure.max}}" title="Compostura máxima configurável"></div><small class="muted">Referência por Vontade: {{composureDerivedMax}}</small></label>
       <label class="resource"><span>Defesa em combate</span><strong>{{derived.combatDefense}}</strong></label>
       <label class="resource"><span>Defesa em intriga</span><strong>{{derived.intrigueDefense}}</strong></label>
       <label class="resource"><span>Pontos de Destino</span><strong>{{system.destiny}}</strong></label>
@@ -87,12 +106,27 @@
       <small class="muted">Cálculos automáticos com base nas habilidades e equipamentos marcados como equipados.</small>
     </section>
 
+    <details class="panel help-panel">
+      <summary>Guia rápido: como funciona esta ficha?</summary>
+      <div class="help-content">
+        <h3>Saúde e Compostura</h3>
+        <p>O primeiro número é o valor atual; o segundo é o máximo. Você pode ajustar ambos. Aumentar o máximo não recupera automaticamente pontos perdidos; reduzir o máximo limita o valor atual se ele ficar acima do novo limite.</p>
+        <h3>Habilidades e especialidades</h3>
+        <p>A graduação da habilidade determina os dados de teste. Uma especialidade selecionada acrescenta dados de bônus; os menores dados da pilha são descartados para manter a quantidade definida pela habilidade. A coluna final guarda bônus antigos importados de fichas 0.1.x.</p>
+        <h3>Defesas e características derivadas</h3>
+        <p>Defesas, armadura, penalidades e movimento são apresentados como valores calculados a partir dos atributos e itens equipados. Consulte as regras da edição utilizada pela mesa para exceções e ajustes do Narrador.</p>
+        <h3>Inventário</h3>
+        <p>Marque um item como equipado na ficha do próprio item para que suas propriedades participem dos cálculos que já estão automatizados. Nem todos os efeitos especiais de armas, armaduras, qualidades e defeitos estão automatizados nesta versão.</p>
+      </div>
+    </details>
+
     <section class="panel">
-      <div class="section-heading"><h2>Habilidades</h2><small>Graduação = dados de teste · Especialidade = dados de bônus</small></div>
+      <div class="section-heading"><h2>Habilidades</h2><small>Graduação = dados de teste · Especialidade = dados de bônus · Última coluna = bônus legado 0.1.x</small></div>
       <div class="test-controls">
         <label>Dificuldade (0 = teste livre)<input type="number" name="testDifficulty" value="0" min="0"></label>
         <label>Modificador situacional<input type="number" name="testModifier" value="0"></label>
       </div>
+      <p class="muted roll-explainer"><strong>Como ler a rolagem:</strong> a graduação da habilidade define os dados de teste (d6). A especialidade selecionada acrescenta dados de bônus, que não aumentam o número de dados mantidos: os menores resultados são descartados. Penalidades cancelam dados de teste. O modificador situacional é somado ao total; a dificuldade determina sucesso e cada 5 pontos acima dela acrescentam um grau de sucesso.</p>
       <div class="ability-list">
         {{#each abilities as |ability|}}
           <div class="ability-row">
@@ -148,7 +182,10 @@
             <div class="inventory-row">
               <img src="{{item.img}}">
               <span>{{item.name}}</span>
-              <small>{{item.type}} · x{{item.system.quantity}}</small>
+              <small>
+                {{#if (eq item.type "weapon")}}Arma · {{item.system.damage}}{{else if (eq item.type "armor")}}Armadura · proteção {{item.system.armorRating}}{{else}}Equipamento{{/if}}
+                · x{{item.system.quantity}} · {{#if item.system.equipped}}Equipado{{else}}Guardado{{/if}}
+              </small>
               <button type="button" data-open-item="{{item.id}}" title="Abrir item">Editar</button>
               <button type="button" data-delete-item="{{item.id}}" title="Excluir item">×</button>
             </div>

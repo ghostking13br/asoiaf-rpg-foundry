@@ -21,7 +21,7 @@ const specialtyEntrySchema = () => new SchemaField({
 export class CharacterData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
-      concept: textField(), house: textField(), title: textField(),
+      concept: textField(), house: textField(), houseUuid: textField(), title: textField(),
       age: new NumberField({ integer: true, min: 0, initial: 18 }),
       gender: textField(), description: textField(), biography: textField(),
       abilities: new SchemaField(abilitySchema()),
@@ -29,12 +29,12 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       specialties: new SchemaField(legacySpecialtySchema()),
       specialtyDetails: new ArrayField(specialtyEntrySchema()),
       health: new SchemaField({
-        value: new NumberField({ integer: true, min: 0, initial: 9 }),
-        max: new NumberField({ integer: true, min: 1, initial: 9 })
+        value: new NumberField({ integer: true, min: 0, initial: 6 }),
+        max: new NumberField({ integer: true, min: 1, initial: 6 })
       }),
       composure: new SchemaField({
-        value: new NumberField({ integer: true, min: 0, initial: 9 }),
-        max: new NumberField({ integer: true, min: 1, initial: 9 })
+        value: new NumberField({ integer: true, min: 0, initial: 6 }),
+        max: new NumberField({ integer: true, min: 1, initial: 6 })
       }),
       defense: new NumberField({ integer: true, min: 0, initial: 8 }),
       destiny: new NumberField({ integer: true, min: 0, initial: 3 }),

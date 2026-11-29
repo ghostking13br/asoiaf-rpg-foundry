@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.2
+- Add independent character portrait and prototype-token image selectors using Foundry Actor image fields.
+- Add persistent Actor UUID linking between characters/NPCs and existing noble House Actors.
+- Make current and maximum Health/Composure separately editable; opening a sheet no longer overwrites custom maxima or current values.
+- Align new character resource maxima with default Endurance/Will attributes.
+- Expand roll explanations in chat with retained dice and evaluated formula.
+- Add contextual roll guidance and clarify legacy specialty bonus column.
+- Preserve existing character and item data from 0.2.1.
+
 ## 0.2.1
 - Fix Foundry V14 startup failure caused by reusing a parented DataField instance in the specialty ArrayField schema.
 - Create a fresh specialty entry SchemaField whenever CharacterData defines its schema.
