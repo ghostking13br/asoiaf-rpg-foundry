@@ -61,3 +61,15 @@ export function calculateDerivedStats({abilities={},specialties=[],armorItems=[]
     penaltyDice:Math.max(0,Number(wounds||0))
   };
 }
+
+
+/** Core SIFRP damage: weapon base multiplied by degrees, then reduced by Armor Rating. */
+export function calculateCombatDamage({damageRank=0,damageModifier=0,degrees=0,armorRating=0,piercing=0}={}) {
+  const rank=Math.max(0,Number(damageRank)||0), modifier=Number(damageModifier)||0;
+  const successDegrees=Math.max(0,Math.floor(Number(degrees)||0));
+  const rawDamage=Math.max(0,rank+modifier)*successDegrees;
+  const armor=Math.max(0,Number(armorRating)||0);
+  const armorIgnored=Math.min(armor,Math.max(0,Number(piercing)||0));
+  const effectiveArmor=armor-armorIgnored;
+  return {baseDamage:Math.max(0,rank+modifier),degrees:successDegrees,rawDamage,armorRating:armor,armorIgnored,effectiveArmor,damage:Math.max(0,rawDamage-effectiveArmor)};
+}
