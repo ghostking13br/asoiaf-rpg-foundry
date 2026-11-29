@@ -28,16 +28,15 @@ export class AsoiafActorSheet extends HandlebarsActorSheet {
     context.isCharacter = ["character","npc"].includes(actor.type);
     context.derived = actor.getDerivedStats?.() ?? {};
     if (context.isCharacter) {
-      const resourceUpdate = {};
-      const healthMax = context.derived.healthMax;
-      const composureMax = context.derived.composureMax;
-      if (Number(actor.system.health?.value ?? 0) > healthMax) resourceUpdate["system.health.value"] = healthMax;
-      if (Number(actor.system.health?.max ?? 0) !== healthMax) resourceUpdate["system.health.max"] = healthMax;
-      if (Number(actor.system.composure?.value ?? 0) > composureMax) resourceUpdate["system.composure.value"] = composureMax;
-      if (Number(actor.system.composure?.max ?? 0) !== composureMax) resourceUpdate["system.composure.max"] = composureMax;
-      if (Object.keys(resourceUpdate).length) await actor.update(resourceUpdate);
-      context.system = actor.system;
-      context.derived = actor.getDerivedStats();
+      // Max values are intentionally editable: attribute growth may increase them,
+      // but opening the sheet must never overwrite a player's current/max resources.
+      context.houseOptions = game.actors
+        .filter(candidate => candidate.type === "house")
+        .sort((a,b) => a.name.localeCompare(b.name, game.i18n.lang))
+        .map(house => ({ uuid: house.uuid, name: house.name, selected: house.uuid === actor.system.houseUuid }));
+      context.tokenImage = actor.prototypeToken?.texture?.src || actor.img || "icons/svg/mystery-man.svg";
+      context.healthDerivedMax = context.derived.healthMax;
+      context.composureDerivedMax = context.derived.composureMax;
     }
     context.abilities = Object.entries(CONFIG.ASOIAF.abilities).map(([key,label]) => ({
       key,label,
@@ -133,7 +132,15 @@ export class AsoiafActorSheet extends HandlebarsActorSheet {
           return;
         }
         let update;
-        if(field.name==="name") update={name:field.value};
+        if(field.dataset.houseLink !== undefined) {
+          const linkedHouse = field.value ? await fromUuid(field.value) : null;
+          if(field.value && (!linkedHouse || linkedHouse.type !== "house")) {
+            ui.notifications.warn("A Casa selecionada não foi encontrada.");
+            return;
+          }
+          update = {"system.houseUuid": field.value, "system.house": linkedHouse?.name || ""};
+        }
+        else if(field.name==="name") update={name:field.value};
         else if(field.name?.startsWith("system.")) {
           let value=field.type==="checkbox"?field.checked:field.value;
           if(field.type==="number") value=Number(value);
