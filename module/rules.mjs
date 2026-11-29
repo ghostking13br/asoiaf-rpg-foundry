@@ -81,9 +81,10 @@ export function calculateCombatDamage({damageRank=0,damageModifier=0,degrees=0,a
 
 /** Resolve a social/intrigue test against the target's Intrigue Defense. */
 /** Influence and Frustration are separate from Composure loss. */
-export function resolveIntrigueAction({diceTotal=0,modifier=0,injuryCount=0,penaltyDice=0,difficulty=0,abilityRank=1,disposition=0,will=1,acceptedFrustration=0}={}) {
+export function resolveIntrigueAction({diceTotal=0,modifier=0,injuryCount=0,penaltyDice=0,difficulty=0,abilityRank=1,disposition=0,will=1,currentFrustration=0,acceptedFrustration=0}={}) {
   const test=resolveTestResult({diceTotal,modifier,injuryCount,difficulty});
-  const frustration=Math.max(0,Math.floor(Number(acceptedFrustration)||0));
+  const frustration=test.success?Math.max(0,Math.floor(Number(acceptedFrustration)||0)):0;
+  const totalFrustration=Math.max(0,Math.floor(Number(currentFrustration)||0))+frustration;
   const influenceEarned=test.success?Math.max(0,Number(abilityRank)||0)*test.degrees:0;
   const dispositionReduction=Math.max(0,Number(disposition)||0);
   const frustrationReduction=frustration*Math.max(0,Number(will)||0);
@@ -96,8 +97,9 @@ export function resolveIntrigueAction({diceTotal=0,modifier=0,injuryCount=0,pena
     frustrationReduction,
     influenceAfterDefense,
     composureDamage:influenceAfterDefense,
-    frustrationPenaltyDice:frustration,
-    defeatedByFrustration:frustration>Math.max(0,Number(will)||0)
+    totalFrustration,
+    frustrationPenaltyDice:totalFrustration,
+    defeatedByFrustration:totalFrustration>Math.max(0,Number(will)||0)
   };
 }
 
