@@ -165,7 +165,7 @@ export class AsoiafActor extends Actor {
       `Teste: ${pool.formula} · Penalidade por Frustração: ${frustration}D · Resultado: <strong>${result.result}</strong> contra Defesa em Intriga ${targetDefense}.`,
       result.success?`Influência gerada: ${result.influenceEarned}. Disposição absorve: ${result.dispositionReduction}. Frustração aceita: ${result.frustrationAccepted} (reduz ${result.frustrationReduction}). Perda de Compostura: <strong>${result.composureDamage}</strong>.`:"Falha: nenhuma Influência aplicada.",
       `Compostura restante de ${target.name}: <strong>${remaining}</strong>.`,
-      result.defeatedByFrustration?`<strong>${this.name} foi derrotado por exceder sua Vontade em Frustração.</strong>`:""
+      result.defeatedByFrustration?`<strong>${target.name} foi derrotado por exceder sua Vontade em Frustração.</strong>`:""
     ].join("<br>");
     await roll.toMessage({speaker:ChatMessage.getSpeaker({actor:this}),flavor,flags:{"asoiaf-rpg-foundry":{intrigue:true,attacker:this.uuid,target:target.uuid,...result}}});
     return {roll,...result,pool,target};
@@ -177,6 +177,17 @@ export class AsoiafActor extends Actor {
 
   async spendDestiny(mode="spend") {
     const available=Number(this.system.destiny||0);
+    if(mode==="invest") {
+      if(available<=0) { ui.notifications.warn("Sem Pontos de Destino disponíveis para investir."); return false; }
+      await this.update({"system.destiny":available-1,"system.destinyInvested":Number(this.system.destinyInvested||0)+1});
+      return true;
+    }
+    if(mode==="releaseInvested") {
+      const invested=Number(this.system.destinyInvested||0);
+      if(invested<=0) return false;
+      await this.update({"system.destiny":available+1,"system.destinyInvested":invested-1});
+      return true;
+    }
     if(mode==="refresh") {
       const spent=Number(this.system.destinySpent||0);
       await this.update({"system.destiny":available+spent,"system.destinySpent":0});
