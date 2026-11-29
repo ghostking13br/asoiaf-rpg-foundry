@@ -2,15 +2,15 @@
   <header class="asoiaf-header">
     <div class="portrait-pair">
       <div class="portrait-control">
-        <img class="profile" src="{{actor.img}}" data-edit="img" title="Selecionar retrato da ficha" />
+        <img class="profile" src="{{portraitImage}}" data-select-image="img" title="Clique para selecionar o retrato" />
         <small>Retrato da ficha</small>
+        <button type="button" class="image-picker-button" data-select-image="img">Escolher retrato</button>
       </div>
-      {{#unless isHouse}}
-        <div class="portrait-control">
-          <img class="profile token-profile" src="{{tokenImage}}" data-edit="prototypeToken.texture.src" title="Selecionar imagem do token" />
-          <small>Imagem do token</small>
-        </div>
-      {{/unless}}
+      <div class="portrait-control">
+        <img class="profile token-profile" src="{{tokenImage}}" data-select-image="prototypeToken.texture.src" title="Clique para selecionar a imagem do token" />
+        <small>Imagem do token</small>
+        <button type="button" class="image-picker-button" data-select-image="prototypeToken.texture.src">Escolher token</button>
+      </div>
     </div>
     <div class="identity">
       <input class="actor-name" name="name" type="text" value="{{actor.name}}" placeholder="Nome" />
