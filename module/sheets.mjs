@@ -156,6 +156,8 @@ export class AsoiafActorSheet extends HandlebarsActorSheet {
           const prompts={
             spend:"Gastar 1 Ponto de Destino? O ponto ficará indisponível até ser recuperado pelo Narrador.",
             burn:"Queimar 1 Ponto de Destino? Esta perda é permanente.",
+            invest:"Investir 1 Ponto de Destino em uma Qualidade? O ponto ficará indisponível até ser liberado pelo Narrador.",
+            releaseInvested:"Liberar 1 Ponto de Destino investido?",
             refresh:"Recuperar os Pontos de Destino gastos? Faça isso somente após um objetivo de história."
           };
           if(window.confirm(prompts[mode]||"Confirmar ação?")) await this.actor.spendDestiny(mode);
