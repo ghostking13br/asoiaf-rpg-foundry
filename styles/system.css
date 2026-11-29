@@ -153,3 +153,10 @@
 .help-content { padding:8px 2px 0;line-height:1.45;font: .78rem Arial,sans-serif; }
 .help-content h3 { margin:10px 0 4px;color:#6f2525;font-size:.82rem; }
 .help-content p { margin:0 0 7px;color:#51483e; }
+
+.image-picker-button {
+  border:1px solid #a88a5c;border-radius:3px;background:#6d2828;color:#fff;
+  cursor:pointer;padding:5px 8px;font:600 .68rem Arial,sans-serif;
+}
+.image-picker-button:hover { background:#8d2929; }
+.portrait-control .profile { cursor:pointer; }
