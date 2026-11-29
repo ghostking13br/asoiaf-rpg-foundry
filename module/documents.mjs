@@ -158,7 +158,7 @@ export class AsoiafActor extends Actor {
       will:Number(target.system.abilities?.will||2),acceptedFrustration:options.acceptedFrustration||0
     });
     if(result.composureDamage>0) await target.applyComposureChange(-result.composureDamage);
-    if(result.frustrationAccepted>0) await this.acceptIntrigueFrustration(result.frustrationAccepted);
+    if(result.frustrationAccepted>0) await target.acceptIntrigueFrustration(result.frustrationAccepted);
     const remaining=target.system.composure?.value??"—";
     const flavor=[
       `<strong>${this.name}</strong> tenta influenciar <strong>${target.name}</strong> usando ${ABILITY_LABELS[ability]}.`,
