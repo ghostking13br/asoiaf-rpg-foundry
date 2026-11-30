@@ -70,14 +70,14 @@
     </section>
   {{else}}
     <section class="resource-grid character-resources">
-      <label class="resource"><span>Saúde atual / máximo</span><div class="inline-inputs"><input type="number" min="0" name="system.health.value" value="{{system.health.value}}" title="Saúde atual"><b>/</b><input type="number" min="1" name="system.health.max" value="{{system.health.max}}" title="Saúde máxima configurável"></div><small class="muted">Referência por Resistência: {{healthDerivedMax}}</small></label>
-      <label class="resource"><span>Compostura atual / máximo</span><div class="inline-inputs"><input type="number" min="0" name="system.composure.value" value="{{system.composure.value}}" title="Compostura atual"><b>/</b><input type="number" min="1" name="system.composure.max" value="{{system.composure.max}}" title="Compostura máxima configurável"></div><small class="muted">Referência por Vontade: {{composureDerivedMax}}</small></label>
-      <label class="resource"><span>Defesa em combate</span><strong>{{derived.combatDefense}}</strong><small>Base {{derived.combatDefenseBase}} · Ajuste manual</small><input type="number" name="system.combatDefenseModifier" value="{{system.combatDefenseModifier}}" step="1"></label>
-      <label class="resource"><span>Defesa em intriga</span><strong>{{derived.intrigueDefense}}</strong><small>Base {{derived.intrigueDefenseBase}} · Ajuste manual</small><input type="number" name="system.intrigueDefenseModifier" value="{{system.intrigueDefenseModifier}}" step="1"></label>
-      <label class="resource"><span>Pontos de Destino disponíveis</span><input type="number" min="0" name="system.destiny" value="{{system.destiny}}"></label>
-      <label class="resource"><span>XP total</span><input type="number" min="0" name="system.experience" value="{{system.experience}}"></label>
-      <label class="resource"><span>XP gasto</span><input type="number" min="0" name="system.experienceSpent" value="{{system.experienceSpent}}"></label>
-      <label class="resource"><span>XP disponível</span><strong>{{experienceBalance.available}}</strong></label>
+      <label class="resource" title="Saúde representa a capacidade de suportar dano físico. O valor atual diminui quando você sofre dano; o máximo é seu limite."><span>Saúde atual / máximo</span><div class="inline-inputs"><input type="number" min="0" name="system.health.value" value="{{system.health.value}}" title="Saúde atual"><b>/</b><input type="number" min="1" name="system.health.max" value="{{system.health.max}}" title="Saúde máxima configurável"></div><small class="muted">Referência por Resistência: {{healthDerivedMax}}</small></label>
+      <label class="resource" title="Compostura representa sua resistência emocional e social. Perdas durante uma intriga reduzem o valor atual; o máximo é o limite."><span>Compostura atual / máximo</span><div class="inline-inputs"><input type="number" min="0" name="system.composure.value" value="{{system.composure.value}}" title="Compostura atual"><b>/</b><input type="number" min="1" name="system.composure.max" value="{{system.composure.max}}" title="Compostura máxima configurável"></div><small class="muted">Referência por Vontade: {{composureDerivedMax}}</small></label>
+      <label class="resource" title="Número que um ataque precisa alcançar ou superar para acertar. O ajuste manual é somado à base calculada."><span>Defesa em combate</span><strong>{{derived.combatDefense}}</strong><small>Base {{derived.combatDefenseBase}} · Ajuste manual</small><input type="number" name="system.combatDefenseModifier" value="{{system.combatDefenseModifier}}" step="1"></label>
+      <label class="resource" title="Dificuldade usada contra ações de intriga direcionadas a este personagem. O ajuste manual é somado à base calculada."><span>Defesa em intriga</span><strong>{{derived.intrigueDefense}}</strong><small>Base {{derived.intrigueDefenseBase}} · Ajuste manual</small><input type="number" name="system.intrigueDefenseModifier" value="{{system.intrigueDefenseModifier}}" step="1"></label>
+      <label class="resource" title="Pontos de Destino que ainda podem ser gastos, queimados ou investidos. Consulte a edição da mesa para os usos permitidos."><span>Pontos de Destino disponíveis</span><input type="number" min="0" name="system.destiny" value="{{system.destiny}}"></label>
+      <label class="resource" title="Experiência acumulada recebida durante a campanha, antes de descontar compras de avanços."><span>XP total</span><input type="number" min="0" name="system.experience" value="{{system.experience}}"></label>
+      <label class="resource" title="Experiência já utilizada em avanços. O sistema calcula o saldo, mas não compra avanços automaticamente."><span>XP gasto</span><input type="number" min="0" name="system.experienceSpent" value="{{system.experienceSpent}}"></label>
+      <label class="resource" title="Saldo calculado: XP total menos XP gasto."><span>XP disponível</span><strong>{{experienceBalance.available}}</strong></label>
     </section>
 
     <section class="panel">
@@ -130,16 +130,16 @@
       <div class="section-heading"><h2>Intriga</h2><small>Selecione um token como alvo no canvas</small></div>
       <p class="muted">A Influência de um sucesso é calculada pela graduação da habilidade × graus de sucesso. A Disposição do alvo reduz a Influência recebida; o restante reduz Compostura.</p>
       <div class="resource-grid">
-        <label class="resource"><span>Disposição deste personagem</span><input type="number" min="1" max="7" name="system.intrigueDisposition" value="{{system.intrigueDisposition}}"><small>Quanto maior, mais Influência é absorvida antes de atingir a Compostura.</small></label>
-        <label class="resource"><span>Frustração atual</span><strong>{{system.intrigueFrustration}}</strong><small>−1 dado em Persuasão e Enganação por ponto durante a intriga.</small></label>
+        <label class="resource" title="Representa a resistência inicial do personagem à Influência. O valor configurado é subtraído uma vez do total de Influência gerado em cada ação bem-sucedida."><span>Disposição deste personagem</span><input type="number" min="1" max="7" name="system.intrigueDisposition" value="{{system.intrigueDisposition}}"><small>Quanto maior, mais Influência é absorvida antes de atingir a Compostura.</small></label>
+        <label class="resource" title="Pontos de Frustração já aceitos durante a intriga. Cada ponto impõe um dado de penalidade em Persuasão e Enganação do personagem que os acumulou."><span>Frustração atual</span><strong>{{system.intrigueFrustration}}</strong><small>−1 dado em Persuasão e Enganação por ponto durante a intriga.</small></label>
       </div>
-      <p class="muted">Frustração: o defensor pode aceitar pontos para reduzir a Influência recebida em valor igual à sua Vontade por ponto. Se ultrapassar Vontade, é derrotado. Ao encerrar a intriga, a Frustração é zerada.</p>
-      <label>Pontos de Frustração que o alvo aceitará nesta ação<input type="number" min="0" max="7" step="1" name="acceptedFrustration" value="0"></label>
+      <p class="muted">Frustração é uma escolha defensiva: o alvo pode aceitar pontos para absorver parte da Influência. Cada ponto reduz a Influência desta ação em sua Vontade e fica acumulado como penalidade nos testes sociais dele. Se o total acumulado superar sua Vontade, o sistema sinaliza derrota na intriga no chat. Encerrar a intriga zera a Frustração registrada neste personagem.</p>
+      <label title="Quantos pontos o alvo aceita acumular nesta ação. Só são aplicados se o teste do atacante for bem-sucedido.">Pontos de Frustração que o alvo aceitará nesta ação<input type="number" min="0" max="7" step="1" name="acceptedFrustration" value="0"><small class="muted">Informe antes de clicar em Influenciar. O valor é aplicado ao personagem selecionado como alvo.</small></label>
       <div class="intrigue-actions">
-        <button type="button" data-intrigue-start>Iniciar intriga (este personagem)</button>
-        <button type="button" data-intrigue-end>Encerrar intriga e limpar Frustração</button>
-        <button type="button" data-intrigue-action="persuasion">Influenciar (Persuasão)</button>
-        <button type="button" data-intrigue-action="deception">Influenciar (Enganação)</button>
+        <button type="button" data-intrigue-start title="Marca este personagem como participante de uma intriga e zera sua Frustração anterior.">Iniciar intriga (este personagem)</button>
+        <button type="button" data-intrigue-end title="Encerra a intriga deste personagem e apaga sua Frustração acumulada.">Encerrar intriga e limpar Frustração</button>
+        <button type="button" data-intrigue-action="persuasion" title="Faz um teste de Persuasão contra a Defesa em Intriga do primeiro alvo selecionado.">Influenciar (Persuasão)</button>
+        <button type="button" data-intrigue-action="deception" title="Faz um teste de Enganação contra a Defesa em Intriga do primeiro alvo selecionado.">Influenciar (Enganação)</button>
       </div>
     </section>
 
@@ -156,8 +156,8 @@
     <section class="panel">
       <div class="section-heading"><h2>Habilidades</h2><small>Graduação = dados de teste · Especialidade = dados de bônus · Última coluna = bônus legado 0.1.x</small></div>
       <div class="test-controls">
-        <label>Dificuldade (0 = teste livre)<input type="number" name="testDifficulty" value="0" min="0"></label>
-        <label>Modificador situacional<input type="number" name="testModifier" value="0"></label>
+        <label title="Número-alvo definido pelo Narrador. Resultado igual ou maior é sucesso. Zero deixa o teste sem comparação de sucesso/falha.">Dificuldade (0 = teste livre)<input type="number" name="testDifficulty" value="0" min="0"></label>
+        <label title="Bônus ou penalidade numérica aplicada diretamente ao resultado final do teste. Não adiciona nem remove dados.">Modificador situacional<input type="number" name="testModifier" value="0"></label>
       </div>
       <p class="muted roll-explainer"><strong>Como ler a rolagem:</strong> a graduação da habilidade define os dados de teste (d6). A especialidade selecionada acrescenta dados de bônus, que não aumentam o número de dados mantidos: os menores resultados são descartados. Penalidades cancelam dados de teste. O modificador situacional é somado ao total; a dificuldade determina sucesso e cada 5 pontos acima dela acrescentam um grau de sucesso.</p>
       <div class="ability-list">
