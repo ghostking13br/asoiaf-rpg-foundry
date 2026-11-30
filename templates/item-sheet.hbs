@@ -7,15 +7,15 @@
     </div>
   </header>
   <section class="panel">
-    <label>Descrição<textarea name="system.description" rows="4">{{system.description}}</textarea></label>
+    <label title="Anotações livres sobre aparência, origem, uso e regras especiais do item.">Descrição<textarea name="system.description" rows="4">{{system.description}}</textarea></label>
     <div class="grid two">
-      <label>Quantidade<input type="number" min="0" name="system.quantity" value="{{system.quantity}}"></label>
-      <label>Peso<input type="number" min="0" step="0.1" name="system.weight" value="{{system.weight}}"></label>
-      <label>Preço<input type="number" min="0" step="0.1" name="system.price" value="{{system.price}}"></label>
+      <label title="Número de unidades deste item no inventário.">Quantidade<input type="number" min="0" name="system.quantity" value="{{system.quantity}}"></label>
+      <label title="Peso registrado para controle narrativo ou de carga.">Peso<input type="number" min="0" step="0.1" name="system.weight" value="{{system.weight}}"></label>
+      <label title="Valor de compra/venda anotado pela mesa; não há economia automática.">Preço<input type="number" min="0" step="0.1" name="system.price" value="{{system.price}}"></label>
     </div>
 
     {{#if (eq item.type "weapon")}}
-      <h2>Características da arma</h2>
+      <h2>Características da arma</h2><p class="muted item-help">Estes campos alimentam o ataque automatizado. O sistema usa a habilidade indicada para calcular o dano, a especialidade para os dados de bônus e o requisito de treinamento para penalidades. Alcance, grupo e propriedades especiais são registrados, mas ainda não validam distância nem aplicam todos os efeitos automaticamente.</p>
       <div class="grid two">
         <label>Atributo usado no dano<input name="system.damageAbility" value="{{system.damageAbility}}" placeholder="athletics"></label>
         <label>Modificador de dano<input type="number" name="system.damageModifier" value="{{system.damageModifier}}"></label>
@@ -31,7 +31,7 @@
     {{/if}}
 
     {{#if (eq item.type "armor")}}
-      <h2>Proteção e mobilidade</h2>
+      <h2>Proteção e mobilidade</h2><p class="muted item-help">A Armadura reduz o dano recebido; a Penalidade de armadura pode prejudicar testes de Agilidade. Volume e bônus defensivo são registrados para referência e para os cálculos já suportados pelo sistema.</p>
       <div class="grid two">
         <label>Classificação de Armadura<input type="number" min="0" name="system.armorRating" value="{{system.armorRating}}"></label>
         <label>Penalidade de armadura<input type="number" min="0" name="system.penalty" value="{{system.penalty}}"></label>
@@ -41,7 +41,7 @@
     {{/if}}
 
     {{#if (eq item.type "quality")}}
-      <h2>Qualidade</h2>
+      <h2>Qualidade</h2><p class="muted item-help">Registre aqui uma vantagem especial do personagem. O custo em Destino e o efeito ficam anotados; a compra e a aplicação de efeitos específicos ainda dependem da mesa.</p>
       <div class="grid two">
         <label>Categoria<input name="system.category" value="{{system.category}}"></label>
         <label>Custo em Destino<input type="number" min="0" name="system.destinyCost" value="{{system.destinyCost}}"></label>
@@ -50,13 +50,13 @@
     {{/if}}
 
     {{#if (eq item.type "drawback")}}
-      <h2>Defeito</h2>
+      <h2>Defeito</h2><p class="muted item-help">Registre uma limitação, obrigação ou complicação que afeta o personagem. O texto é descritivo e não dispara efeitos automáticos.</p>
       <label>Categoria<input name="system.category" value="{{system.category}}"></label>
       <label>Efeito / consequência<textarea name="system.effect" rows="4">{{system.effect}}</textarea></label>
     {{/if}}
 
     {{#if (eq item.type "injury")}}
-      <h2>Injúria</h2>
+      <h2>Injúria</h2><p class="muted item-help">Registre dano físico menos grave e sua dificuldade de recuperação. Cada injúria cadastrada atualmente reduz os resultados dos testes em 1; o tratamento não é automatizado.</p>
       <div class="grid two">
         <label>Gravidade<input name="system.severity" value="{{system.severity}}"></label>
         <label>Dificuldade de recuperação<input type="number" min="0" name="system.recoveryDifficulty" value="{{system.recoveryDifficulty}}"></label>
@@ -65,7 +65,7 @@
     {{/if}}
 
     {{#if (eq item.type "wound")}}
-      <h2>Ferida grave</h2>
+      <h2>Ferida grave</h2><p class="muted item-help">Registre ferimentos sérios, sua localização e tratamento. Cada ferida grave cadastrada atualmente adiciona um dado de penalidade aos testes; a recuperação não é automatizada.</p>
       <div class="grid two">
         <label>Localização<input name="system.location" value="{{system.location}}"></label>
         <label>Dificuldade de recuperação<input type="number" min="0" name="system.recoveryDifficulty" value="{{system.recoveryDifficulty}}"></label>
@@ -73,6 +73,6 @@
       <label>Recuperação / tratamento<textarea name="system.recovery" rows="3">{{system.recovery}}</textarea></label>
     {{/if}}
 
-    <label class="checkbox-line"><input type="checkbox" name="system.equipped" {{checked system.equipped}}> Equipado / em uso</label>
+    <label class="checkbox-line" title="Itens equipados podem afetar os cálculos de defesa, armadura e ataques suportados pelo sistema."><input type="checkbox" name="system.equipped" {{checked system.equipped}}> Equipado / em uso</label>
   </section>
 </form>

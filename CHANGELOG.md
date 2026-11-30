@@ -1,3 +1,19 @@
+## [0.6.0] - 2026-11-29
+
+### Added
+- Expanded the character-sheet guide with explanations for core resources, defenses, derived values, tests, modifiers, and specialty selection.
+- Added a step-by-step intrigue resolution guide with a worked Influence/Disposition/Frustration example.
+- Clarified the meaning and limits of Frustration, including when accepted points are applied and how accumulated points affect social tests.
+- Added contextual tooltips to important character resources and intrigue controls.
+- Added item-sheet guidance for weapons, armor, qualities, drawbacks, injuries, and wounds, including which fields are currently automated.
+
+### Changed
+- Improved labels and help text to distinguish calculated values, editable values, and manual/narrator-managed rules.
+- Documented that the current intrigue workflow is a simplified automation aid and does not replace full intrigue exchanges and techniques.
+
+### Compatibility
+- Foundry VTT 14; verified target remains 14.371.
+
 ## [0.5.0] - 2026-11-29
 
 ### Added
