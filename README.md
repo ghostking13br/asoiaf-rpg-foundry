@@ -1,5 +1,19 @@
 # A Song of Ice and Fire RPG — Foundry VTT Community System
 
+## Versão 0.6.0 — guia da ficha e intriga explicada
+
+A versão 0.6.0 prioriza clareza e consulta durante o jogo, sem alterar intencionalmente os cálculos introduzidos nas versões anteriores.
+
+- O guia da ficha explica recursos, defesas, características derivadas, testes, modificadores, penalidades e especialidades.
+- A área de Intriga apresenta o fluxo da ação em etapas: teste contra Defesa em Intriga, geração de Influência, redução pela Disposição, redução por Frustração aceita e perda final de Compostura.
+- Um exemplo numérico demonstra como Influência, Disposição, Vontade e Frustração interagem.
+- Dicas contextuais explicam recursos e controles importantes ao passar o cursor.
+- As fichas de itens explicam o papel dos campos de armas, armaduras, qualidades, defeitos, injúrias e feridas, destacando o que é automatizado e o que permanece manual.
+
+**Importante:** esta versão melhora a documentação dentro da interface. Não transforma o sistema em uma automação integral das regras: técnicas e objetivos completos de intriga, economia de ações, movimento, alcance, efeitos específicos de qualidades, compra de avanços por XP e recuperação de injúrias/feridas continuam dependendo do Narrador e da edição usada pela mesa.
+
+# A Song of Ice and Fire RPG — Foundry VTT Community System
+
 ## Versão 0.5.0 — Intriga, desenvolvimento e ficha
 
 - Intriga: registrar início/fim da cena, Frustração acumulada e Disposição do defensor.
