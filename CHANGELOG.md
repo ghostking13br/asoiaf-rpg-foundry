@@ -1,4 +1,4 @@
-## [0.7.0] - Unreleased
+## [0.7.0] - 2026-12-01
 
 ### Added
 - Added direct Edit actions for Qualities and Drawbacks in the character sheet; each opens its existing item sheet.
