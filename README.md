@@ -1,6 +1,6 @@
 # A Song of Ice and Fire RPG — Foundry VTT Community System
 
-## Versão 0.7.0 — em desenvolvimento
+## Versão 0.7.0
 
 - A ficha permite abrir para edição as Qualidades e os Defeitos diretamente pela lista do personagem.
 - Miniaturas do inventário ampliadas para facilitar a identificação visual de armas, armaduras e equipamentos.
