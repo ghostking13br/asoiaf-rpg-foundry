@@ -277,6 +277,12 @@ export class AsoiafItemSheet extends HandlebarsItemSheet {
     context.item=this.item; context.system=this.item.system;
     return context;
   }
+  async _updateItemPreservingScroll(update) {
+    const snapshot = captureSheetPosition(this);
+    await this.item.update(update);
+    restoreSheetPosition(this, snapshot);
+  }
+
   _onRender(context,options) {
     super._onRender(context,options);
     const signal=replaceRenderListeners(this);
@@ -291,7 +297,7 @@ export class AsoiafItemSheet extends HandlebarsItemSheet {
         update={[field.name]:value};
       } else return;
       field.dataset.saving="true";
-      try { await this.item.update(update); }
+      try { await this._updateItemPreservingScroll(update); }
       catch(error) { console.error("[ASOIAF RPG] Falha ao salvar item:",error); ui.notifications.error("Não foi possível salvar este item."); }
       finally { delete field.dataset.saving; }
     },{signal});
