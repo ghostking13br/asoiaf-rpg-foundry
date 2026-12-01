@@ -99,6 +99,12 @@ export class AsoiafActorSheet extends HandlebarsActorSheet {
     return context;
   }
 
+  async _updateActorPreservingScroll(update) {
+    const snapshot = captureSheetPosition(this);
+    await this.actor.update(update);
+    restoreSheetPosition(this, snapshot);
+  }
+
   _onRender(context, options) {
     super._onRender(context,options);
     const signal=replaceRenderListeners(this);
@@ -249,7 +255,7 @@ export class AsoiafActorSheet extends HandlebarsActorSheet {
           update={[field.name]:value};
         } else return;
         field.dataset.saving="true";
-        await this.actor.update(update);
+        await this._updateActorPreservingScroll(update);
       } catch(error) {
         console.error("[ASOIAF RPG] Falha ao salvar campo:",error);
         ui.notifications.error("Não foi possível salvar este campo.");
