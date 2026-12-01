@@ -178,3 +178,21 @@
 .item-help { margin:0 0 10px;line-height:1.45; }
 .asoiaf-sheet label[title] { cursor:help; }
 @media (max-width:600px) { .intrigue-flow { padding:9px; } }
+
+
+/* v0.7.0 usability: item thumbnails, edit controls and compact records */
+.inventory-row { grid-template-columns:56px minmax(110px,1fr) minmax(150px,auto) auto auto; }
+.inventory-row img { width:48px;height:48px;object-fit:contain;padding:3px;border:1px solid #c7b89f;background:rgba(255,255,255,.7);border-radius:3px; }
+.record-row { grid-template-columns:minmax(150px,1fr) minmax(120px,2fr) auto; }
+.record-actions { display:flex;gap:5px;align-items:center; }
+.record-actions button { border:1px solid #a88a5c;border-radius:3px;background:#6d2828;color:#fff;cursor:pointer;padding:4px 7px;font:600 .7rem Arial,sans-serif; }
+.record-actions button:hover { background:#8d2929; }
+@media (max-width:600px) {
+  .inventory-row { grid-template-columns:42px minmax(80px,1fr) auto; }
+  .inventory-row img { width:38px;height:38px; }
+  .inventory-row small { grid-column:2; }
+  .inventory-row button { grid-row:1; }
+  .record-row { grid-template-columns:1fr auto; }
+  .record-row small { grid-column:1; }
+  .record-actions { grid-column:2;grid-row:1 / span 2; }
+}
