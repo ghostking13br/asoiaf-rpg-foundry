@@ -8,6 +8,44 @@ function replaceRenderListeners(application) {
   return application._asoiafListenerController.signal;
 }
 function isElement(target) { return target instanceof Element; }
+function captureSheetPosition(application) {
+  const root = application.element;
+  const scrollables = [...root.querySelectorAll(".asoiaf-sheet, .window-content, [data-scrollable]")];
+  const positions = scrollables.map((element, index) => ({ index, top: element.scrollTop, left: element.scrollLeft }));
+  const active = root.contains(document.activeElement) ? document.activeElement : null;
+  const focus = active ? {
+    name: active.getAttribute("name"),
+    specialtyIndex: active.dataset.specialtyIndex,
+    specialtyField: active.dataset.specialtyField,
+    selectionStart: typeof active.selectionStart === "number" ? active.selectionStart : null,
+    selectionEnd: typeof active.selectionEnd === "number" ? active.selectionEnd : null
+  } : null;
+  return { positions, focus };
+}
+function restoreSheetPosition(application, snapshot) {
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const root = application.element;
+    const scrollables = [...root.querySelectorAll(".asoiaf-sheet, .window-content, [data-scrollable]")];
+    for (const saved of snapshot.positions) {
+      const element = scrollables[saved.index];
+      if (element) { element.scrollTop = saved.top; element.scrollLeft = saved.left; }
+    }
+    if (snapshot.focus) {
+      const selector = snapshot.focus.name
+        ? `[name="${CSS.escape(snapshot.focus.name)}"]`
+        : snapshot.focus.specialtyIndex !== undefined
+          ? `[data-specialty-index="${CSS.escape(snapshot.focus.specialtyIndex)}"][data-specialty-field="${CSS.escape(snapshot.focus.specialtyField || "")}"]`
+          : null;
+      const field = selector ? root.querySelector(selector) : null;
+      if (field) {
+        field.focus({ preventScroll: true });
+        if (snapshot.focus.selectionStart !== null && typeof field.setSelectionRange === "function") {
+          field.setSelectionRange(snapshot.focus.selectionStart, snapshot.focus.selectionEnd);
+        }
+      }
+    }
+  }));
+}
 const clamp = (n,min,max) => Math.min(max,Math.max(min,Number(n)||0));
 
 export class AsoiafActorSheet extends HandlebarsActorSheet {
@@ -146,11 +184,11 @@ export class AsoiafActorSheet extends HandlebarsActorSheet {
           const max=Number(foundry.utils.getProperty(this.actor.system,`abilities.${ability}`)||2);
           const list=[...(this.actor.system.specialtyDetails||[])];
           list.push({id:foundry.utils.randomID(),ability,name,rank:clamp(requested,1,max)});
-          await this.actor.update({"system.specialtyDetails":list});
+          await this._updateActorPreservingScroll({"system.specialtyDetails":list});
         } else if(button.hasAttribute("data-delete-specialty")) {
           const id=button.dataset.deleteSpecialty;
           const list=(this.actor.system.specialtyDetails||[]).filter(entry=>entry.id!==id);
-          await this.actor.update({"system.specialtyDetails":list});
+          await this._updateActorPreservingScroll({"system.specialtyDetails":list});
         } else if(button.hasAttribute("data-destiny-action")) {
           const mode=button.dataset.destinyAction;
           const prompts={
@@ -182,7 +220,7 @@ export class AsoiafActorSheet extends HandlebarsActorSheet {
           if(!list[index] || !["name","rank"].includes(key)) return;
           list[index][key]=key==="rank"?clamp(field.value,1,7):field.value.trim();
           if(key==="rank") list[index].rank=Math.min(list[index].rank,Number(this.actor.system.abilities?.[list[index].ability]||2));
-          await this.actor.update({"system.specialtyDetails":list});
+          await this._updateActorPreservingScroll({"system.specialtyDetails":list});
           return;
         }
         let update;
