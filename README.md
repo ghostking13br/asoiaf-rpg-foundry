@@ -1,5 +1,14 @@
 # A Song of Ice and Fire RPG — Foundry VTT Community System
 
+## Versão 0.7.0 — em desenvolvimento
+
+- A ficha permite abrir para edição as Qualidades e os Defeitos diretamente pela lista do personagem.
+- Miniaturas do inventário ampliadas para facilitar a identificação visual de armas, armaduras e equipamentos.
+- A posição da rolagem e o foco do campo editado são preservados ao salvar alterações na ficha.
+- O guia diferencia testes gerais de Persuasão/Enganação da ação simplificada de Influência.
+- Injúrias e Feridas são explicitamente independentes do estado de Intriga.
+- As fórmulas de Influência e Frustração permanecem provisórias e não foram alteradas; serão revisadas quando forem fornecidas as páginas da edição utilizada.
+
 ## Versão 0.6.0 — guia da ficha e intriga explicada
 
 A versão 0.6.0 prioriza clareza e consulta durante o jogo, sem alterar intencionalmente os cálculos introduzidos nas versões anteriores.

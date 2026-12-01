@@ -1,3 +1,17 @@
+## [0.7.0] - Unreleased
+
+### Added
+- Added direct Edit actions for Qualities and Drawbacks in the character sheet; each opens its existing item sheet.
+- Added practical guidance distinguishing general Persuasion/Deception tests from the simplified Influence action.
+- Clarified that Injuries and Wounds are character conditions and are not dependent on an active Intrigue.
+- Increased inventory thumbnails and improved the layout of item and record actions.
+
+### Fixed
+- Preserve sheet scroll position and the edited field focus/selection when actor fields or specialties are saved and the sheet rerenders.
+
+### Notes
+- Intrigue formulas and the Influence/Frustration procedure are intentionally unchanged pending review of the exact rulebook pages supplied by the user.
+
 ## [0.6.0] - 2026-11-29
 
 ### Added
